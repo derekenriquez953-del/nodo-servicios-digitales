@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nodo — Servicios Digitales | Web, Soporte y CRM Pro v4.2</title>
+  <style>
+    :root {
+      --bg: #080c14;
+      --surface: #101726;
+      --surface-2: #172136;
+      --surface-3: #1e2b45;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #6366f1;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --border: rgba(148,163,184,0.16);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+    /* Announcements */
+    .announcement-bar {
+      background: linear-gradient(90deg, rgba(56,189,248,0.18), rgba(99,102,241,0.22));
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      text-align: center;
+      font-size: 0.92rem;
+    }
+
+    /* Editorial Hero Carousel (tipo portada institucional) */
+    .hero-carousel {
+      position: relative;
+      width: 100%;
+      height: clamp(360px, 54vh, 540px);
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: linear-gradient(135deg, #0f1c33, #182342);
+      margin: 18px 0 8px;
+    }
+    .hero-carousel-slide {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+    }
+    .hero-carousel-slide img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+    }
+    .hero-carousel-overlay {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: clamp(24px, 4vw, 48px) clamp(56px, 7vw, 84px);
+      background: linear-gradient(180deg, rgba(8,12,20,0.08) 0%, rgba(8,12,20,0.72) 55%, rgba(8,12,20,0.95) 100%);
+    }
+    .hero-carousel-tag {
+      display: inline-block;
+      background: var(--warn);
+      color: #09101c;
+      font-weight: 800;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .hero-carousel-title {
+      font-size: clamp(1.6rem, 3.6vw, 2.85rem);
+      font-weight: 900;
+      line-height: 1.08;
+      max-width: 780px;
+      text-shadow: 0 4px 24px rgba(0,0,0,0.65);
+      margin-bottom: 8px;
+    }
+    .hero-carousel-body {
+      color: #e2e8f0;
+      max-width: 680px;
+      font-size: 0.98rem;
+      margin-bottom: 14px;
+    }
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 4;
+      width: 44px;
+      height: 54px;
+      border: none;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.92);
+      color: #08101c;
+      font-size: 1.5rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.4);
+    }
+    .carousel-arrow.prev { left: 14px; }
+    .carousel-arrow.next { right: 14px; }
+    .carousel-dots {
+      position: absolute;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      z-index: 4;
+      display: flex;
+      gap: 8px;
+    }
+    .carousel-dot {
+      width: 10px; height: 10px; border-radius: 999px; border: none; cursor: pointer;
+      background: rgba(241,245,249,0.42);
+    }
+    .carousel-dot.active { width: 26px; background: var(--warn); }
+    .carousel-accent-line {
+      height: 4px;
+      background: linear-gradient(90deg, var(--warn), var(--accent));
+      border-radius: 999px;
+      margin-bottom: 22px;
+    }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(12px);
+      background: rgba(8,12,20,0.88);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; cursor: pointer; }
+    .brand-badge {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid; place-items: center; color: #05101d; font-weight: 900;
+    }
+    .nav-links { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    /* Buttons */
+    .btn {
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      padding: 9px 14px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 0.9rem;
+      transition: .16s ease; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: rgba(248,250,252,0.3); }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #05101d; border: none; }
+    .btn-sm { padding: 6px 10px; font-size: 0.8rem; border-radius: 8px; }
+    .btn-ok { background: rgba(34,197,94,0.16); border-color: rgba(34,197,94,0.45); color: #86efac; }
+    .btn-warn { background: rgba(245,158,11,0.16); border-color: rgba(245,158,11,0.45); color: #fcd34d; }
+    .btn-danger { background: rgba(239,68,68,0.16); border-color: rgba(239,68,68,0.45); color: #fca5a5; }
+
+    /* Hero & Cards */
+    .hero { padding: 44px 0 32px; display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 26px; align-items: center; }
+    .hero h1 { font-size: clamp(2rem, 4.5vw, 3.1rem); line-height: 1.1; margin-bottom: 14px; }
+    .hero p { color: var(--muted); font-size: 1.03rem; margin-bottom: 22px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px;
+      background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.32); color: #7dd3fc;
+      font-size: 0.82rem; font-weight: 600; margin-bottom: 12px;
+    }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    @media (max-width: 920px) { .hero, .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+
+    section { padding: 34px 0; }
+    h2.section-title { font-size: 1.65rem; margin-bottom: 6px; }
+    p.section-sub { color: var(--muted); margin-bottom: 20px; }
+    .price { font-size: 1.95rem; font-weight: 800; margin: 10px 0; }
+    .muted { color: var(--muted); font-size: 0.88rem; }
+
+    /* Extras / Calc */
+    .addon-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 12px 0; }
+    @media (max-width: 640px) { .addon-list { grid-template-columns: 1fr; } }
+    .addon-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; cursor: pointer;
+    }
+    .addon-item input { width: auto; accent-color: var(--accent); }
+
+    /* FAQ */
+    details.faq-item {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px 16px; margin-bottom: 10px;
+    }
+    details.faq-item summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; }
+    details.faq-item p { margin-top: 8px; color: var(--muted); font-size: 0.92rem; }
+
+    /* Dedicated About Page */
+    .about-page { display: none; padding: 44px 0 64px; min-height: 72vh; }
+    .about-page.active { display: block; }
+    .about-hero {
+      background: linear-gradient(135deg, rgba(56,189,248,0.12), rgba(99,102,241,0.14));
+      border: 1px solid var(--border); border-radius: 18px; padding: 30px; margin-bottom: 22px;
+    }
+    .metrics-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 20px; }
+    @media (max-width: 640px) { .metrics-grid { grid-template-columns: 1fr; } }
+    .metric-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; text-align: center; }
+    .metric-card .big { font-size: 1.85rem; font-weight: 800; color: var(--accent); }
+    .director-card {
+      display: grid; grid-template-columns: 112px 1fr; gap: 20px; align-items: center;
+      background: var(--surface); border: 1px solid rgba(56,189,248,0.35); border-radius: 18px; padding: 24px; margin-top: 20px;
+    }
+    .director-avatar {
+      width: 112px; height: 112px; border-radius: 20px; object-fit: cover; background: var(--surface-2);
+      border: 1px solid var(--border); display: grid; place-items: center; font-size: 2rem; font-weight: 800; color: var(--accent);
+    }
+    @media (max-width: 640px) { .director-card { grid-template-columns: 1fr; } }
+
+    /* Forms */
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 11px; }
+    .field label { font-size: 0.83rem; color: var(--muted); }
+    .field input, .field select, .field textarea {
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      padding: 10px 12px; border-radius: 10px; outline: none; width: 100%;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); }
+
+    /* Maintenance */
+    .maintenance-screen { display: none; min-height: 75vh; place-items: center; text-align: center; padding: 48px 20px; }
+    .maintenance-screen.active { display: grid; }
+
+    /* Popup */
+    .popup-box {
+      position: fixed; right: 20px; bottom: 20px; width: min(370px, calc(100vw - 40px));
+      background: var(--surface); border: 1px solid rgba(56,189,248,0.5); border-radius: 16px;
+      padding: 16px; z-index: 60; box-shadow: 0 24px 50px rgba(0,0,0,0.55); display: none;
+    }
+    .popup-box.show { display: block; }
+
+    /* Admin Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(2,6,23,0.86); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; z-index: 90; padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: min(1260px, 100%); max-height: 94vh; overflow: auto;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 18px; padding: 20px;
+    }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 18px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    .tab.active { background: var(--accent); color: #05101d; border-color: transparent; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 14px; }
+    @media (max-width: 960px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    .kpi .num { font-size: 1.35rem; font-weight: 800; margin-top: 3px; }
+    .progress-wrap { background: var(--surface-2); border-radius: 999px; height: 10px; overflow: hidden; margin-bottom: 16px; border: 1px solid var(--border); }
+    .progress-bar { height: 100%; background: linear-gradient(90deg, var(--accent), var(--ok)); width: 0%; transition: .25s ease; }
+
+    .lead-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+    .lead-top { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .badge { padding: 3px 9px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; background: var(--surface-2); border: 1px solid var(--border); }
+    .badge-warn { border-color: rgba(245,158,11,0.55); color: #fcd34d; }
+    .badge-danger { border-color: rgba(239,68,68,0.55); color: #fca5a5; }
+    .gestion-box { margin-top: 10px; padding: 12px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); }
+    .log-list { margin-top: 8px; display: grid; gap: 5px; font-size: 0.82rem; }
+    .log-item { padding: 6px 9px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border); }
+    .toast {
+      position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%) translateY(20px);
+      background: var(--surface-3); border: 1px solid var(--accent); color: var(--text);
+      padding: 10px 16px; border-radius: 10px; z-index: 120; opacity: 0; transition: .2s ease; pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    footer { border-top: 1px solid var(--border); padding: 26px 0; color: var(--muted); font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+  <div id="bannerSlot"></div>
+
+  <header>
+    <div class="container nav">
+      <div class="brand" id="brandHomeBtn">
+        <div class="brand-badge">N</div>
+        <div><span id="brandName">Nodo</span> <span class="muted" style="font-weight:500;font-size:.88rem;" id="brandSub">Servicios Digitales</span></div>
+      </div>
+      <div class="nav-links">
+        <button type="button" class="btn btn-sm" id="navHomeBtn">Inicio</button>
+        <a href="#planes" class="nav-anchor">Planes</a>
+        <a href="#portafolio" class="nav-anchor">Portafolio</a>
+        <a href="#faq" class="nav-anchor">FAQ</a>
+        <a href="#cotizar" class="nav-anchor">Cotizar</a>
+        <button type="button" class="btn btn-sm" id="openAboutBtn">Sobre Nosotros</button>
+        <button type="button" class="btn btn-sm btn-primary" id="openAdminBtn">Panel Admin / CRM</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="maintenanceScreen" class="maintenance-screen">
+    <div class="card" style="max-width:520px;">
+      <div class="pill">Mantenimiento activo</div>
+      <h1 style="margin-bottom:10px;">Estamos actualizando Nodo</h1>
+      <p class="muted" id="maintenanceMsg">Volveremos en breve con mejoras en nuestros servicios y portales.</p>
+      <button type="button" class="btn btn-primary" style="margin-top:16px;" id="maintAdminBtn">Acceso Administrador</button>
+    </div>
+  </div>
+
+  <!-- PÁGINA DEDICADA: SOBRE NOSOTROS -->
+  <section id="aboutPage" class="about-page">
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px;">
+        <button type="button" class="btn btn-sm" id="backFromAboutBtn">&larr; Volver al inicio</button>
+        <a class="btn btn-sm btn-primary" href="#cotizar" id="aboutQuoteLink">Solicitar cotización</a>
+      </div>
+
+      <div class="about-hero">
+        <div class="pill">Institucional</div>
+        <h1 style="font-size:clamp(1.8rem,3.6vw,2.6rem);margin-bottom:8px;" id="aboutTitle">Sobre Nosotros</h1>
+        <p class="muted" style="font-size:1.02rem;" id="aboutSubtitle">Arquitectura digital confiable, atención humana y control operativo.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="pill">Propósito</div>
+          <h2 style="margin-bottom:10px;">Misión</h2>
+          <p id="aboutMissionText" style="color:var(--text);opacity:.92;"></p>
+        </div>
+        <div class="card">
+          <div class="pill">Horizonte</div>
+          <h2 style="margin-bottom:10px;">Visión</h2>
+          <p id="aboutVisionText" style="color:var(--text);opacity:.92;"></p>
+        </div>
+      </div>
+
+      <div class="metrics-grid" id="aboutMetricsGrid"></div>
+      <div class="director-card" id="directorCard"></div>
+    </div>
+  </section>
+
+  <main id="publicSite">
+    <div class="container" id="sectionAnnouncements"></div>
+
+    <section class="container hero">
+      <div>
+        <div class="pill" id="heroPill">Emprendedores &bull; Gobiernos &bull; Soporte 24/7</div>
+        <h1 id="heroTitle">Páginas web que cargan rápido y soporte que sí responde.</h1>
+        <p id="heroSubtitle">Diseñamos, desplegamos y mantenemos sitios para negocios locales, catálogos y portales institucionales con atención directa.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn btn-primary" href="#cotizar" id="heroCtaPrimary">Solicitar cotización</a>
+          <a class="btn" href="#planes" id="heroCtaSecondary">Ver planes</a>
+          <button type="button" class="btn" id="heroAboutBtn">Sobre Nosotros</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:8px;" id="sideCardTitle">Atención y seguimiento real</h3>
+        <p class="muted" style="margin-bottom:14px;" id="sideCardBody">Cada cotización genera un bloque en el CRM para llamar, mandar WhatsApp, SMS o correo y registrar el resultado.</p>
+        <ul id="sideCardList" style="list-style:none;display:grid;gap:8px;font-size:.92rem;">
+          <li>&#10003; Dominio y despliegue listo para .com</li>
+          <li>&#10003; Pólizas de soporte y respaldos</li>
+          <li>&#10003; Auditoría, metas y reportes CSV</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="container" id="planes">
+      <h2 class="section-title" id="plansTitle">Planes y servicios</h2>
+      <p class="section-sub" id="plansSub">Precios editables en tiempo real desde el Panel Admin.</p>
+      <div class="grid-3" id="plansGrid"></div>
+    </section>
+
+    <section class="container" id="portafolio">
+      <h2 class="section-title">Portafolio y casos de éxito</h2>
+      <p class="section-sub">Resultados reales para negocios locales e instituciones.</p>
+      <div class="grid-3" id="portfolioGrid"></div>
+    </section>
+
+    <section class="container" id="cotizar">
+      <div class="card">
+        <h2 class="section-title" id="quoteTitle">Cotiza tu proyecto</h2>
+        <p class="section-sub" id="quoteSub">Selecciona tu plan y extras para ver un estimado al instante.</p>
+
+        <div class="field">
+          <label>Calculadora rápida — Extras opcionales</label>
+          <div class="addon-list" id="addonsContainer"></div>
+          <div class="muted">Estimado calculado: <strong style="color:var(--accent);" id="calcTotalLabel">$0 MXN</strong></div>
+        </div>
+
+        <form id="quoteForm" class="grid-2" style="margin-top:12px;">
+          <div class="field"><label>Nombre completo *</label><input required name="name" placeholder="Ej. Carlos Mendoza" /></div>
+          <div class="field"><label>Correo electrónico *</label><input required type="email" name="email" placeholder="correo@ejemplo.com" /></div>
+          <div class="field"><label>Teléfono celular *</label><input required name="phone" placeholder="81 1234 5678" /></div>
+          <div class="field">
+            <label>Tipo de cliente</label>
+            <select name="segment">
+              <option value="Emprendedor">Emprendedor / PYME</option>
+              <option value="Gobierno">Gobierno / Institución</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Plan de interés</label>
+            <select name="plan" id="quotePlanSelect"></select>
+          </div>
+          <div class="field">
+            <label>Presupuesto estimado (MXN)</label>
+            <input name="budget" id="quoteBudgetInput" type="number" value="3500" min="0" />
+          </div>
+          <div class="field" style="grid-column:1/-1;">
+            <label>Detalles del proyecto</label>
+            <textarea name="notes" rows="3" placeholder="Cuéntanos qué necesitas, tiempos o requerimientos..."></textarea>
+          </div>
+          <div style="grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="submit" class="btn btn-primary">Enviar y registrar en CRM</button>
+            <button type="button" class="btn btn-ok" id="waQuoteBtn">Enviar por WhatsApp</button>
+          </div>
+        </form>
+        <div id="quoteFeedback" class="muted" style="margin-top:10px;"></div>
+      </div>
+    </section>
+
+    <section class="container" id="faq">
+      <h2 class="section-title">Preguntas frecuentes</h2>
+      <p class="section-sub">Tiempos de entrega, soporte y facturación.</p>
+      <div id="faqList"></div>
+    </section>
+  </main>
+
+  <div class="popup-box" id="popupAd">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <strong id="popupTitle">Aviso Nodo</strong>
+      <button type="button" class="btn btn-sm" id="closePopupBtn">&#10005;</button>
+    </div>
+    <img id="popupImg" src="" alt="" style="width:100%;height:130px;object-fit:cover;border-radius:10px;margin-bottom:8px;display:none;" />
+    <p class="muted" id="popupBody"></p>
+  </div>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <span id="footerLeft">Nodo Servicios Digitales &bull; Dominio .com</span>
+      <span id="contactEmailLabel">contacto@nododigitalmx.com</span>
+    </div>
+  </footer>
+
+  <!-- ADMIN MODAL -->
+  <div class="modal-backdrop" id="adminModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div>
+          <h3>Panel Admin, CRM y Auditoría — Nodo</h3>
+          <span class="muted" id="sessionInfo">Acceso restringido</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm btn-warn" id="resetDemoBtn" style="display:none;">Restablecer datos</button>
+          <button type="button" class="btn btn-sm btn-danger" id="logoutBtn" style="display:none;">Cerrar sesión</button>
+          <button type="button" class="btn btn-sm" id="closeAdminBtn">Cerrar</button>
+        </div>
+      </div>
+
+      <div id="loginBox" class="card" style="max-width:450px;margin:24px auto;">
+        <h4 style="margin-bottom:10px;">Iniciar sesión</h4>
+        <div class="field"><label>Usuario</label><input id="loginUser" autocomplete="username" /></div>
+        <div class="field"><label>Contraseña</label><input id="loginPass" type="password" autocomplete="current-password" /></div>
+        <div id="loginError" style="color:#fca5a5;font-size:.86rem;margin-bottom:8px;min-height:18px;"></div>
+        <button type="button" class="btn btn-primary" style="width:100%;" id="loginSubmitBtn">Entrar al panel</button>
+      </div>
+
+      <div id="adminWorkspace" style="display:none;">
+        <div class="kpi-grid" id="kpiGrid"></div>
+        <div class="progress-wrap"><div class="progress-bar" id="goalBar"></div></div>
+        <div class="tabs" id="adminTabs"></div>
+        <div id="tabContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'nodo_suite_pro_v4';
+    const LEGACY_KEY = 'nodo_suite_pro_v3_sec';
+    const SESSION_LOCK_KEY = 'nodo_active_session_lock';
+    const TAB_TOKEN = 'tab_' + Math.random().toString(36).slice(2) + '_' + Date.now();
+    const MAX_LOGIN_ATTEMPTS = 5;
+    const LOCK_MS = 60000;
+
+    function hashFallback(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return 'fb_' + (h >>> 0).toString(16);
+    }
+
+    async function hashPassword(password) {
+      const text = String(password || '');
+      try {
+        if (window.crypto && window.crypto.subtle && window.isSecureContext) {
+          const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode('nodo_v4::' + text));
+          return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+      } catch {}
+      return hashFallback('nodo_v4::' + text);
+    }
+
+    const DEFAULT_STATE = {
+      config: {
+        brandName: 'Nodo',
+        brandSub: 'Servicios Digitales',
+        contactEmail: 'contacto@nododigitalmx.com',
+        whatsapp: '528100000000',
+        footerLeft: 'Nodo Servicios Digitales • Dominio .com',
+        heroPill: 'Emprendedores • Gobiernos • Soporte 24/7',
+        heroTitle: 'Páginas web que cargan rápido y soporte que sí responde.',
+        heroSubtitle: 'Diseñamos, desplegamos y mantenemos sitios para negocios locales, catálogos y portales institucionales con atención directa.',
+        heroCtaPrimary: 'Solicitar cotización',
+        heroCtaSecondary: 'Ver planes',
+        sideCardTitle: 'Atención y seguimiento real',
+        sideCardBody: 'Cada cotización genera un bloque en el CRM para llamar, mandar WhatsApp, SMS o correo y registrar el resultado.',
+        sideCardBullets: ['Dominio y despliegue listo para .com', 'Pólizas de soporte y respaldos', 'Auditoría, metas y reportes CSV'],
+        plansTitle: 'Planes y servicios',
+        plansSub: 'Precios editables en tiempo real desde el Panel Admin.',
+        quoteTitle: 'Cotiza tu proyecto',
+        quoteSub: 'Selecciona tu plan y extras para ver un estimado al instante.',
+        maintenance: false,
+        maintenanceMsg: 'Estamos aplicando mejoras en Nodo. Regresamos pronto.',
+        dailyGoal: 30000,
+        bgColor: '#080c14',
+        surfaceColor: '#101726',
+        accentColor: '#38bdf8',
+        accent2Color: '#6366f1',
+        gestionOptions: [
+          'Pendiente llamada', 'Contactado', 'Propuesta enviada', 'Seguimiento',
+          'Cerrado / Vendido', 'No contesta', 'No interesado'
+        ]
+      },
+      addons: [
+        { id: 'ex1', name: 'Dominio .com + SSL (1 año)', price: 650 },
+        { id: 'ex2', name: 'Correos corporativos (hasta 5)', price: 900 },
+        { id: 'ex3', name: 'Catálogo / Tienda básica', price: 2500 },
+        { id: 'ex4', name: 'Póliza soporte mensual', price: 1200 }
+      ],
+      portfolio: [
+        { id: 'pf1', title: 'Café Local — Menú y Reservas', sector: 'Emprendedor', result: '+45% pedidos por WhatsApp', link: '' },
+        { id: 'pf2', title: 'Portal Institucional Municipal', sector: 'Gobierno', result: 'Transparencia y trámites en línea 24/7', link: '' },
+        { id: 'pf3', title: 'Refaccionaria Norte — Catálogo', sector: 'PYME', result: 'Cotizaciones automáticas desde móvil', link: '' }
+      ],
+      faqs: [
+        { id: 'f1', q: '¿Cuánto tardan en entregar una página web?', a: 'Una landing profesional se entrega en 5 a 7 días hábiles; catálogos o portales a medida de 2 a 4 semanas.' },
+        { id: 'f2', q: '¿Incluye dominio y soporte?', a: 'Sí, el primer mes de soporte va incluido y puedes agregar dominio .com y póliza mensual en el cotizador.' },
+        { id: 'f3', q: '¿Trabajan con empresas y gobierno?', a: 'Sí, atendemos tanto a emprendedores y PYMES como a instituciones con requerimientos de accesibilidad y SLA.' }
+      ],
+      about: {
+        title: 'Sobre Nosotros',
+        subtitle: 'Arquitectura digital confiable, atención humana y control operativo.',
+        mission: 'Impulsar a emprendedores, empresas e instituciones con soluciones web rápidas, seguras y soporte continuo que resuelve.',
+        vision: 'Consolidar a Nodo Servicios Digitales como referente regional en infraestructura digital, CRM operativo y servicio institucional.',
+        directorRole: 'Director de Operaciones — Nodo Servicios Digitales',
+        directorName: 'Dirección de Operaciones',
+        directorBio: 'Responsable de la estrategia operativa, despliegue de plataformas, seguimiento comercial y estándares de soporte.',
+        directorPhoto: '',
+        directorContact: 'contacto@nododigitalmx.com',
+        metrics: [
+          { label: 'SLA de respuesta', value: '< 2 h' },
+          { label: 'Sitios desplegados', value: '25+' },
+          { label: 'Soporte continuo', value: '24/7' }
+        ]
+      },
+      plans: [
+        { id: 'p1', name: 'Presencia Base', price: 3500, desc: 'Landing profesional, formulario, SSL y 1er mes de soporte.' },
+        { id: 'p2', name: 'Operación / Catálogo', price: 8500, desc: 'Catálogo editable, SEO básico, WhatsApp y soporte continuo.' },
+        { id: 'p3', name: 'Portal Gobierno / Medida', price: 18000, desc: 'Arquitectura institucional, accesibilidad y póliza SLA.' }
+      ],
+      announcements: [
+        { id: 'a1', title: 'Arranque Nodo .com', body: 'Primer mes de soporte incluido en planes para emprendedores.', placement: 'banner', image: '', ctaLabel: '', ctaUrl: '', active: true },
+        { id: 'a2', title: 'Despliegue rápido para PYMES y Gobierno', body: 'Sitios optimizados, SSL, CRM integrado y soporte directo 24/7.', placement: 'section', image: '', ctaLabel: 'Cotizar ahora', ctaUrl: '#cotizar', active: true }
+      ],
+      users: [
+        { id: 'u1', name: 'Administrador General', username: 'admin', passwordHash: '', role: 'admin', active: true, _initPass: 'admin123' },
+        { id: 'u2', name: 'Supervisor Comercial', username: 'supervisor', passwordHash: '', role: 'supervisor', active: true, _initPass: 'super123' },
+        { id: 'u3', name: 'Vendedor Demo', username: 'vendedor', passwordHash: '', role: 'vendedor', active: true, _initPass: 'venta123' }
+      ],
+      leads: [
+        {
+          id: 'l1', name: 'María López', email: 'maria@cafe.mx', phone: '8112345678',
+          segment: 'Emprendedor', plan: 'Presencia Base', budget: 3500,
+          notes: 'Quiere menú digital y reservas.', assignedTo: 'vendedor',
+          status: 'Pendiente llamada', taskDone: false, nextFollowUp: new Date().toISOString().slice(0, 10),
+          createdAt: new Date().toLocaleString(),
+          logs: [{ at: new Date().toLocaleString(), by: 'sistema', channel: 'Sistema', outcome: 'Registro inicial desde web' }]
+        }
+      ],
+      audit: [
+        { at: new Date().toLocaleString(), user: 'sistema', action: 'Inicialización de Nodo CRM Pro v4.2' }
+      ],
+      loginGuard: { attempts: 0, lockedUntil: 0 },
+      sessionUser: null,
+      activePage: 'home',
+      carouselIdx: 0,
+      activeTab: 'crm',
+      crmFilter: 'todos',
+      crmSearch: ''
+    };
+
+    function cloneDefault() { return JSON.parse(JSON.stringify(DEFAULT_STATE)); }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_KEY);
+        if (!raw) return cloneDefault();
+        const parsed = JSON.parse(raw);
+        const def = cloneDefault();
+        return {
+          ...def,
+          ...parsed,
+          config: { ...def.config, ...(parsed.config || {}) },
+          about: { ...def.about, ...(parsed.about || {}), metrics: Array.isArray(parsed.about?.metrics) ? parsed.about.metrics : def.about.metrics },
+          addons: Array.isArray(parsed.addons) ? parsed.addons : def.addons,
+          portfolio: Array.isArray(parsed.portfolio) ? parsed.portfolio : def.portfolio,
+          faqs: Array.isArray(parsed.faqs) ? parsed.faqs : def.faqs,
+          plans: Array.isArray(parsed.plans) ? parsed.plans : def.plans,
+          users: Array.isArray(parsed.users) && parsed.users.length ? parsed.users : def.users,
+          leads: Array.isArray(parsed.leads) ? parsed.leads : def.leads,
+          announcements: Array.isArray(parsed.announcements) ? parsed.announcements : def.announcements,
+          audit: Array.isArray(parsed.audit) ? parsed.audit : def.audit,
+          loginGuard: parsed.loginGuard || { attempts: 0, lockedUntil: 0 }
+        };
+      } catch {
+        return cloneDefault();
+      }
+    }
+
+    let state = loadState();
+
+    async function ensureHashedPasswords() {
+      let changed = false;
+      for (const u of state.users) {
+        if (u._initPass) {
+          u.passwordHash = await hashPassword(u._initPass);
+          delete u._initPass;
+          changed = true;
+        } else if (u.passwordHash && !u.passwordHash.startsWith('fb_') && !/^[0-9a-f]{64}$/i.test(u.passwordHash)) {
+          u.passwordHash = await hashPassword(u.passwordHash);
+          changed = true;
+        }
+      }
+      if (changed) saveState();
+    }
+
+    function saveState() {
+      const clean = {
+        ...state,
+        sessionUser: state.sessionUser ? { username: state.sessionUser.username, name: state.sessionUser.name, role: state.sessionUser.role } : null
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(clean));
+    }
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function logAudit(action) {
+      const actor = state.sessionUser ? state.sessionUser.username : 'visitante';
+      state.audit.unshift({ at: new Date().toLocaleString(), user: actor, action });
+      state.audit = state.audit.slice(0, 400);
+      saveState();
+    }
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    function todayISO() { return new Date().toISOString().slice(0, 10); }
+
+    function setPage(page, hashTarget) {
+      state.activePage = page;
+      const isMaint = !!state.config.maintenance;
+      document.getElementById('publicSite').style.display = (!isMaint && page === 'home') ? 'block' : 'none';
+      document.getElementById('aboutPage').classList.toggle('active', !isMaint && page === 'about');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (hashTarget && page === 'home') {
+        setTimeout(() => {
+          const el = document.querySelector(hashTarget);
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }, 60);
+      }
+    }
+
+    function moveCarousel(delta) {
+      const slides = state.announcements.filter(a => a.active && a.placement === 'section');
+      if (!slides.length) return;
+      state.carouselIdx = (state.carouselIdx + delta + slides.length) % slides.length;
+      renderAnnouncements();
+    }
+
+    function goCarousel(idx) {
+      state.carouselIdx = idx;
+      renderAnnouncements();
+    }
+
+    function renderAnnouncements() {
+      const { announcements } = state;
+      const bannerSlot = document.getElementById('bannerSlot');
+      const secSlot = document.getElementById('sectionAnnouncements');
+      const popup = document.getElementById('popupAd');
+      bannerSlot.innerHTML = '';
+      secSlot.innerHTML = '';
+      popup.classList.remove('show');
+
+      announcements.filter(a => a.active).forEach(a => {
+        if (a.placement === 'banner') {
+          bannerSlot.innerHTML += `<div class="announcement-bar"><strong>${esc(a.title)}:</strong> ${esc(a.body)}</div>`;
+        } else if (a.placement === 'popup') {
+          document.getElementById('popupTitle').textContent = a.title;
+          document.getElementById('popupBody').textContent = a.body;
+          const pImg = document.getElementById('popupImg');
+          if (a.image) { pImg.src = a.image; pImg.style.display = 'block'; } else { pImg.style.display = 'none'; }
+          popup.classList.add('show');
+        }
+      });
+
+      const slides = announcements.filter(a => a.active && a.placement === 'section');
+      if (slides.length) {
+        const idx = state.carouselIdx % slides.length;
+        const cur = slides[idx];
+        const imgHtml = cur.image ? `<img src="${esc(cur.image)}" alt="${esc(cur.title)}" />` : '';
+        const ctaHtml = cur.ctaLabel
+          ? `<a class="btn btn-primary btn-sm" href="${esc(cur.ctaUrl || '#cotizar')}">${esc(cur.ctaLabel)}</a>`
+          : '';
+        secSlot.innerHTML = `
+          <div class="hero-carousel">
+            <div class="hero-carousel-slide">
+              ${imgHtml}
+              <div class="hero-carousel-overlay">
+                <div class="hero-carousel-tag">Aviso Destacado</div>
+                <div class="hero-carousel-title">${esc(cur.title)}</div>
+                <div class="hero-carousel-body">${esc(cur.body)}</div>
+                ${ctaHtml}
+              </div>
+            </div>
+            ${slides.length > 1 ? `
+              <button type="button" class="carousel-arrow prev" onclick="moveCarousel(-1)" aria-label="Anterior">&lsaquo;</button>
+              <button type="button" class="carousel-arrow next" onclick="moveCarousel(1)" aria-label="Siguiente">&rsaquo;</button>
+              <div class="carousel-dots">
+                ${slides.map((_, i) => `<button type="button" class="carousel-dot ${i === idx ? 'active' : ''}" onclick="goCarousel(${i})" aria-label="Slide ${i+1}"></button>`).join('')}
+              </div>
+            ` : ''}
+          </div>
+          <div class="carousel-accent-line"></div>
+        `;
+      }
+    }
+
+    function renderDirectorHtml() {
+      const a = state.about;
+      const initials = (a.directorName || 'DO').split(/\s+/).slice(0, 2).map(x => x[0] || '').join('').toUpperCase() || 'DO';
+      const avatar = a.directorPhoto
+        ? `<img class="director-avatar" src="${esc(a.directorPhoto)}" alt="${esc(a.directorName)}" />`
+        : `<div class="director-avatar">${esc(initials)}</div>`;
+      return `
+        ${avatar}
+        <div>
+          <div class="badge" style="margin-bottom:8px;">${esc(a.directorRole || 'Director de Operaciones — Nodo Servicios Digitales')}</div>
+          <h3 style="font-size:1.3rem;">${esc(a.directorName || '')}</h3>
+          <p class="muted" style="margin-top:6px;">${esc(a.directorBio || '')}</p>
+          ${a.directorContact ? `<div class="muted" style="margin-top:8px;">Contacto directo: <strong>${esc(a.directorContact)}</strong></div>` : ''}
+        </div>
+      `;
+    }
+
+    function recalcEstimate() {
+      const planName = document.getElementById('quotePlanSelect').value;
+      const plan = state.plans.find(p => p.name === planName);
+      let total = plan ? Number(plan.price || 0) : 0;
+      document.querySelectorAll('#addonsContainer input[type="checkbox"]:checked').forEach(cb => {
+        total += Number(cb.dataset.price || 0);
+      });
+      document.getElementById('calcTotalLabel').textContent = `$${total.toLocaleString()} MXN`;
+      document.getElementById('quoteBudgetInput').value = total;
+    }
+
+    function renderPublic() {
+      const { config, plans, about, portfolio, faqs, addons } = state;
+      document.documentElement.style.setProperty('--bg', config.bgColor || '#080c14');
+      document.documentElement.style.setProperty('--surface', config.surfaceColor || '#101726');
+      document.documentElement.style.setProperty('--accent', config.accentColor || '#38bdf8');
+      document.documentElement.style.setProperty('--accent-2', config.accent2Color || '#6366f1');
+
+      document.getElementById('brandName').textContent = config.brandName;
+      document.getElementById('brandSub').textContent = config.brandSub || '';
+      document.getElementById('footerLeft').textContent = config.footerLeft || '';
+      document.getElementById('contactEmailLabel').textContent = config.contactEmail;
+      document.getElementById('heroPill').textContent = config.heroPill || '';
+      document.getElementById('heroTitle').textContent = config.heroTitle;
+      document.getElementById('heroSubtitle').textContent = config.heroSubtitle;
+      document.getElementById('heroCtaPrimary').textContent = config.heroCtaPrimary || 'Solicitar cotización';
+      document.getElementById('heroCtaSecondary').textContent = config.heroCtaSecondary || 'Ver planes';
+      document.getElementById('sideCardTitle').textContent = config.sideCardTitle || '';
+      document.getElementById('sideCardBody').textContent = config.sideCardBody || '';
+      document.getElementById('sideCardList').innerHTML = (config.sideCardBullets || [])
+        .map(b => `<li>&#10003; ${esc(b)}</li>`).join('');
+      document.getElementById('plansTitle').textContent = config.plansTitle || 'Planes y servicios';
+      document.getElementById('plansSub').textContent = config.plansSub || '';
+      document.getElementById('quoteTitle').textContent = config.quoteTitle || 'Cotiza tu proyecto';
+      document.getElementById('quoteSub').textContent = config.quoteSub || '';
+      document.getElementById('maintenanceMsg').textContent = config.maintenanceMsg;
+
+      document.getElementById('aboutTitle').textContent = about.title || 'Sobre Nosotros';
+      document.getElementById('aboutSubtitle').textContent = about.subtitle || '';
+      document.getElementById('aboutMissionText').textContent = about.mission || '';
+      document.getElementById('aboutVisionText').textContent = about.vision || '';
+      document.getElementById('aboutMetricsGrid').innerHTML = (about.metrics || []).map(m => `
+        <div class="metric-card"><div class="big">${esc(m.value)}</div><div class="muted">${esc(m.label)}</div></div>
+      `).join('');
+      document.getElementById('directorCard').innerHTML = renderDirectorHtml();
+
+      const maint = document.getElementById('maintenanceScreen');
+      maint.classList.toggle('active', !!config.maintenance);
+      if (config.maintenance) {
+        document.getElementById('publicSite').style.display = 'none';
+        document.getElementById('aboutPage').classList.remove('active');
+      } else {
+        setPage(state.activePage || 'home');
+      }
+
+      const plansGrid = document.getElementById('plansGrid');
+      const quoteSelect = document.getElementById('quotePlanSelect');
+      plansGrid.innerHTML = '';
+      quoteSelect.innerHTML = '';
+      plans.forEach(p => {
+        plansGrid.innerHTML += `
+          <div class="card">
+            <h3>${esc(p.name)}</h3>
+            <div class="price">$${Number(p.price || 0).toLocaleString()} <span class="muted" style="font-size:.85rem;">MXN</span></div>
+            <p class="muted" style="margin-bottom:14px;">${esc(p.desc)}</p>
+            <button type="button" class="btn btn-primary btn-sm" onclick="selectPlanForQuote('${esc(p.name)}')">Cotizar este plan</button>
+          </div>`;
+        quoteSelect.innerHTML += `<option value="${esc(p.name)}">${esc(p.name)} ($${Number(p.price || 0).toLocaleString()})</option>`;
+      });
+
+      document.getElementById('addonsContainer').innerHTML = (addons || []).map(ex => `
+        <label class="addon-item">
+          <span style="display:flex;align-items:center;gap:8px;font-size:.88rem;">
+            <input type="checkbox" data-name="${esc(ex.name)}" data-price="${Number(ex.price || 0)}" onchange="recalcEstimate()" />
+            ${esc(ex.name)}
+          </span>
+          <strong style="font-size:.85rem;color:var(--accent);">+$${Number(ex.price || 0).toLocaleString()}</strong>
+        </label>
+      `).join('');
+      recalcEstimate();
+
+      document.getElementById('portfolioGrid').innerHTML = (portfolio || []).map(pf => `
+        <div class="card">
+          <span class="badge">${esc(pf.sector)}</span>
+          <h3 style="margin:10px 0 6px;">${esc(pf.title)}</h3>
+          <p class="muted">${esc(pf.result)}</p>
+          ${pf.link ? `<a class="btn btn-sm" style="margin-top:12px;" target="_blank" href="${esc(pf.link)}">Ver proyecto</a>` : ''}
+        </div>
+      `).join('');
+
+      document.getElementById('faqList').innerHTML = (faqs || []).map(f => `
+        <details class="faq-item">
+          <summary>${esc(f.q)} <span class="muted">+</span></summary>
+          <p>${esc(f.a)}</p>
+        </details>
+      `).join('');
+
+      renderAnnouncements();
+    }
+
+    document.getElementById('quotePlanSelect').addEventListener('change', recalcEstimate);
+    function selectPlanForQuote(name) {
+      setPage('home', '#cotizar');
+      document.getElementById('quotePlanSelect').value = name;
+      recalcEstimate();
+    }
+
+    document.getElementById('brandHomeBtn').addEventListener('click', () => setPage('home'));
+    document.getElementById('navHomeBtn').addEventListener('click', () => setPage('home'));
+    document.getElementById('openAboutBtn').addEventListener('click', () => setPage('about'));
+    document.getElementById('heroAboutBtn').addEventListener('click', () => setPage('about'));
+    document.getElementById('backFromAboutBtn').addEventListener('click', () => setPage('home'));
+    document.getElementById('aboutQuoteLink').addEventListener('click', (e) => { e.preventDefault(); setPage('home', '#cotizar'); });
+    document.querySelectorAll('.nav-anchor').forEach(a => {
+      a.addEventListener('click', (e) => { e.preventDefault(); setPage('home', a.getAttribute('href')); });
+    });
+
+    document.getElementById('quoteForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const selectedAddons = Array.from(document.querySelectorAll('#addonsContainer input[type="checkbox"]:checked')).map(cb => cb.dataset.name);
+      const vendedores = state.users.filter(u => u.role === 'vendedor' && u.active);
+      const assignedTo = vendedores.length ? vendedores[state.leads.length % vendedores.length].username : 'admin';
+      const firstStatus = (state.config.gestionOptions && state.config.gestionOptions[0]) || 'Pendiente llamada';
+      const extrasTxt = selectedAddons.length ? `[Extras: ${selectedAddons.join(', ')}] ` : '';
+      const lead = {
+        id: 'l_' + Date.now(),
+        name: String(fd.get('name') || '').trim(),
+        email: String(fd.get('email') || '').trim(),
+        phone: String(fd.get('phone') || '').trim(),
+        segment: fd.get('segment'),
+        plan: fd.get('plan'),
+        budget: Number(fd.get('budget') || 0),
+        notes: (extrasTxt + String(fd.get('notes') || '').trim()).trim(),
+        assignedTo, status: firstStatus, taskDone: false, nextFollowUp: todayISO(),
+        createdAt: new Date().toLocaleString(),
+        logs: [{ at: new Date().toLocaleString(), by: 'web', channel: 'Web', outcome: `Lead asignado a ${assignedTo}` }]
+      };
+      state.leads.unshift(lead);
+      logAudit(`Nuevo prospecto: ${lead.name} (${lead.plan})`);
+      saveState(); e.target.reset(); recalcEstimate();
+      document.getElementById('quoteFeedback').textContent = `Registrado en CRM y asignado a ${assignedTo}.`;
+      toast('Cotización registrada en CRM');
+    });
+
+    document.getElementById('waQuoteBtn').addEventListener('click', () => {
+      const fd = new FormData(document.getElementById('quoteForm'));
+      const msg = encodeURIComponent(`Hola Nodo, soy ${fd.get('name') || 'cliente'}, me interesa ${fd.get('plan')}. Presupuesto: $${fd.get('budget') || 0} MXN. Tel: ${fd.get('phone') || ''}`);
+      window.open(`https://wa.me/${state.config.whatsapp}?text=${msg}`, '_blank');
+    });
+
+    function openAdminModal() { document.getElementById('adminModal').classList.add('open'); syncAdminView(); }
+    function closeAdminModal() { document.getElementById('adminModal').classList.remove('open'); }
+    document.getElementById('openAdminBtn').addEventListener('click', openAdminModal);
+    document.getElementById('maintAdminBtn').addEventListener('click', openAdminModal);
+    document.getElementById('closeAdminBtn').addEventListener('click', closeAdminModal);
+    document.getElementById('closePopupBtn').addEventListener('click', () => document.getElementById('popupAd').classList.remove('show'));
+    document.getElementById('adminModal').addEventListener('click', (e) => { if (e.target.id === 'adminModal') closeAdminModal(); });
+
+    async function doLogin() {
+      await ensureHashedPasswords();
+      const now = Date.now();
+      const err = document.getElementById('loginError');
+      state.loginGuard = state.loginGuard || { attempts: 0, lockedUntil: 0 };
+      if (state.loginGuard.lockedUntil > now) {
+        err.textContent = `Demasiados intentos fallidos. Espera ${Math.ceil((state.loginGuard.lockedUntil - now) / 1000)}s.`;
+        return;
+      }
+      const u = document.getElementById('loginUser').value.trim().toLowerCase();
+      const p = document.getElementById('loginPass').value;
+      const hash = await hashPassword(p);
+      const fbHash = hashFallback('nodo_v4::' + p);
+
+      let user = state.users.find(x =>
+        String(x.username || '').toLowerCase() === u &&
+        x.active &&
+        (x.passwordHash === hash || x.passwordHash === fbHash)
+      );
+
+      // Respaldo de compatibilidad si un estado previo tenía hash distinto para cuentas demo iniciales
+      const demoDefaults = { admin: 'admin123', supervisor: 'super123', vendedor: 'venta123' };
+      if (!user && demoDefaults[u] && p === demoDefaults[u]) {
+        const existing = state.users.find(x => String(x.username || '').toLowerCase() === u && x.active);
+        if (existing) {
+          existing.passwordHash = hash;
+          user = existing;
+          saveState();
+        }
+      }
+
+      document.getElementById('loginPass').value = '';
+      if (!user) {
+        state.loginGuard.attempts = (state.loginGuard.attempts || 0) + 1;
+        if (state.loginGuard.attempts >= MAX_LOGIN_ATTEMPTS) {
+          state.loginGuard.lockedUntil = now + LOCK_MS;
+          state.loginGuard.attempts = 0;
+          err.textContent = 'Acceso bloqueado por 60 segundos.';
+        } else {
+          err.textContent = `Credenciales inválidas (${MAX_LOGIN_ATTEMPTS - state.loginGuard.attempts} intentos restantes).`;
+        }
+        saveState(); return;
+      }
+      state.loginGuard = { attempts: 0, lockedUntil: 0 };
+      err.textContent = '';
+      state.sessionUser = { username: user.username, name: user.name, role: user.role };
+      localStorage.setItem(SESSION_LOCK_KEY, JSON.stringify({ username: user.username, tab: TAB_TOKEN, at: now }));
+      logAudit(`Inicio de sesión (${user.role})`);
+      saveState(); syncAdminView(); toast(`Bienvenido, ${user.name}`);
+    }
+    document.getElementById('loginSubmitBtn').addEventListener('click', doLogin);
+    document.getElementById('loginPass').addEventListener('keydown', (e) => { if (e.key === 'Enter') doLogin(); });
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === SESSION_LOCK_KEY && state.sessionUser && e.newValue) {
+        try {
+          const info = JSON.parse(e.newValue);
+          if (info.username === state.sessionUser.username && info.tab !== TAB_TOKEN) {
+            state.sessionUser = null; syncAdminView(); toast('Sesión cerrada por inicio en otra pestaña.');
+          }
+        } catch {}
+      }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => { logAudit('Cierre de sesión'); state.sessionUser = null; saveState(); syncAdminView(); });
+    document.getElementById('resetDemoBtn').addEventListener('click', async () => {
+      if (!confirm('¿Restablecer datos demo de Nodo?')) return;
+      const cur = state.sessionUser; state = cloneDefault(); await ensureHashedPasswords(); state.sessionUser = cur;
+      saveState(); renderPublic(); syncAdminView(); toast('Datos restablecidos');
+    });
+
+    function syncAdminView() {
+      const user = state.sessionUser;
+      document.getElementById('loginBox').style.display = user ? 'none' : 'block';
+      document.getElementById('adminWorkspace').style.display = user ? 'block' : 'none';
+      document.getElementById('logoutBtn').style.display = user ? 'inline-flex' : 'none';
+      document.getElementById('resetDemoBtn').style.display = (user && user.role === 'admin') ? 'inline-flex' : 'none';
+      document.getElementById('sessionInfo').textContent = user ? `${user.name} (@${user.username}) • Rol: ${user.role}` : 'Acceso restringido';
+      if (!user) return;
+
+      const visibleLeads = user.role === 'vendedor' ? state.leads.filter(l => l.assignedTo === user.username) : state.leads;
+      const pipeline = visibleLeads.reduce((acc, l) => acc + (l.status !== 'No interesado' ? Number(l.budget || 0) : 0), 0);
+      const closed = visibleLeads.filter(l => l.status === 'Cerrado / Vendido').reduce((acc, l) => acc + Number(l.budget || 0), 0);
+      const today = todayISO();
+      const dueToday = visibleLeads.filter(l => !l.taskDone && l.nextFollowUp && l.nextFollowUp <= today).length;
+      const goal = Math.max(1, Number(state.config.dailyGoal || 1));
+      const pct = Math.min(100, Math.round((closed / goal) * 100));
+
+      document.getElementById('kpiGrid').innerHTML = `
+        <div class="kpi"><div class="muted">Prospectos</div><div class="num">${visibleLeads.length}</div></div>
+        <div class="kpi"><div class="muted">Seguimientos hoy/venc.</div><div class="num">${dueToday}</div></div>
+        <div class="kpi"><div class="muted">Pipeline</div><div class="num">$${pipeline.toLocaleString()}</div></div>
+        <div class="kpi"><div class="muted">Cerrado</div><div class="num">$${closed.toLocaleString()}</div></div>
+        <div class="kpi"><div class="muted">Meta (${pct}%)</div><div class="num">$${goal.toLocaleString()}</div></div>
+      `;
+      document.getElementById('goalBar').style.width = `${pct}%`;
+
+      const tabs = [
+        { id: 'crm', label: 'CRM / Gestión', roles: ['admin', 'supervisor', 'vendedor'] },
+        { id: 'plans', label: 'Planes', roles: ['admin', 'supervisor'] },
+        { id: 'portfolio', label: 'Portafolio y FAQ', roles: ['admin', 'supervisor'] },
+        { id: 'ads', label: 'Anuncios', roles: ['admin', 'supervisor'] },
+        { id: 'about', label: 'Sobre Nosotros', roles: ['admin'] },
+        { id: 'users', label: 'Usuarios', roles: ['admin'] },
+        { id: 'config', label: 'Sitio y tema', roles: ['admin'] },
+        { id: 'audit', label: 'Auditoría', roles: ['admin', 'supervisor'] }
+      ].filter(t => t.roles.includes(user.role));
+
+      if (!tabs.some(t => t.id === state.activeTab)) state.activeTab = tabs[0].id;
+      document.getElementById('adminTabs').innerHTML = tabs.map(t =>
+        `<button type="button" class="btn btn-sm tab ${state.activeTab === t.id ? 'active' : ''}" onclick="switchTab('${t.id}')">${t.label}</button>`
+      ).join('');
+
+      const box = document.getElementById('tabContent');
+      if (state.activeTab === 'crm') renderCrmTab(box, user, visibleLeads);
+      else if (state.activeTab === 'plans') renderPlansTab(box);
+      else if (state.activeTab === 'portfolio') renderPortfolioFaqTab(box);
+      else if (state.activeTab === 'ads') renderAdsTab(box);
+      else if (state.activeTab === 'about') renderAboutTab(box);
+      else if (state.activeTab === 'users') renderUsersTab(box);
+      else if (state.activeTab === 'config') renderConfigTab(box);
+      else if (state.activeTab === 'audit') renderAuditTab(box);
+    }
+
+    function switchTab(id) { state.activeTab = id; syncAdminView(); }
+
+    function renderCrmTab(box, user, visibleLeads) {
+      const opts = state.config.gestionOptions || [];
+      const vendedores = state.users.filter(u => u.role === 'vendedor');
+      const today = todayISO();
+      const filtered = visibleLeads.filter(l => {
+        let matchStatus = true;
+        if (state.crmFilter === '__hoy__') matchStatus = !l.taskDone && l.nextFollowUp === today;
+        else if (state.crmFilter === '__vencidos__') matchStatus = !l.taskDone && l.nextFollowUp && l.nextFollowUp < today;
+        else if (state.crmFilter !== 'todos') matchStatus = l.status === state.crmFilter;
+        const q = (state.crmSearch || '').toLowerCase();
+        return matchStatus && (!q || `${l.name} ${l.phone} ${l.email} ${l.plan}`.toLowerCase().includes(q));
+      });
+
+      box.innerHTML = `
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center;">
+          <input placeholder="Buscar por nombre, teléfono, plan..." value="${esc(state.crmSearch)}" oninput="state.crmSearch=this.value;syncAdminView();" style="flex:1;min-width:200px;background:var(--surface-2);border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:10px;" />
+          <select onchange="state.crmFilter=this.value;syncAdminView();" style="background:var(--surface-2);border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:10px;">
+            <option value="todos" ${state.crmFilter === 'todos' ? 'selected' : ''}>Todos</option>
+            <option value="__hoy__" ${state.crmFilter === '__hoy__' ? 'selected' : ''}>Seguimiento hoy</option>
+            <option value="__vencidos__" ${state.crmFilter === '__vencidos__' ? 'selected' : ''}>Vencidos</option>
+            ${opts.map(o => `<option value="${esc(o)}" ${state.crmFilter === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}
+          </select>
+          <label class="btn btn-sm" style="cursor:pointer;">Importar CSV<input type="file" accept=".csv,text/csv" style="display:none;" onchange="importLeadsCsv(event)" /></label>
+          <button type="button" class="btn btn-sm" onclick="exportLeadsCsv()">Exportar CSV</button>
+        </div>
+        ${filtered.length ? filtered.map(l => {
+          const cleanPhone = (l.phone || '').replace(/\D/g, '');
+          const isOverdue = !l.taskDone && l.nextFollowUp && l.nextFollowUp < today;
+          const isToday = !l.taskDone && l.nextFollowUp === today;
+          const msgFollow = encodeURIComponent(`Hola ${l.name}, damos seguimiento a tu proyecto (${l.plan}) en Nodo Servicios Digitales.`);
+          return `
+          <div class="lead-card">
+            <div class="lead-top">
+              <div>
+                <strong>${esc(l.name)}</strong> <span class="badge">${esc(l.segment)}</span> <span class="badge">${esc(l.plan)}</span>
+                ${isOverdue ? '<span class="badge badge-danger">Vencido</span>' : isToday ? '<span class="badge badge-warn">Hoy</span>' : ''}
+                <div class="muted">${esc(l.phone)} &bull; ${esc(l.email)} &bull; $${Number(l.budget || 0).toLocaleString()} MXN &bull; Próx.: ${esc(l.nextFollowUp || 'Sin fecha')}</div>
+              </div>
+              <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                <span class="badge">${esc(l.status)}</span>
+                <button type="button" class="btn btn-sm ${l.taskDone ? 'btn-ok' : 'btn-warn'}" onclick="toggleTask('${l.id}')">${l.taskDone ? 'Hecho' : 'Pendiente'}</button>
+                ${user.role !== 'vendedor' ? `<button type="button" class="btn btn-sm btn-danger" onclick="deleteLead('${l.id}')">Eliminar</button>` : ''}
+              </div>
+            </div>
+            ${l.notes ? `<p class="muted" style="margin-top:8px;">${esc(l.notes)}</p>` : ''}
+            <div class="gestion-box">
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px;">
+                <select id="status_${l.id}" style="background:var(--surface);border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:8px;">
+                  ${opts.map(o => `<option value="${esc(o)}" ${l.status === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}
+                </select>
+                <input type="date" id="date_${l.id}" value="${esc(l.nextFollowUp || '')}" style="background:var(--surface);border:1px solid var(--border);color:var(--text);padding:5px 8px;border-radius:8px;" />
+                ${user.role !== 'vendedor' ? `<select id="assign_${l.id}" style="background:var(--surface);border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:8px;">${vendedores.map(v => `<option value="${esc(v.username)}" ${l.assignedTo === v.username ? 'selected' : ''}>Asignar: ${esc(v.username)}</option>`).join('')}</select>` : `<span class="muted">@${esc(l.assignedTo)}</span>`}
+                <input id="note_${l.id}" placeholder="Resultado de llamada / nota..." style="flex:1;min-width:170px;background:var(--surface);border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:8px;" />
+                <button type="button" class="btn btn-sm btn-primary" onclick="saveLeadGestion('${l.id}')">Guardar</button>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <a class="btn btn-sm btn-ok" target="_blank" href="https://wa.me/${esc(cleanPhone)}?text=${msgFollow}">WhatsApp</a>
+                <a class="btn btn-sm" href="sms:${esc(cleanPhone)}?body=${msgFollow}">SMS</a>
+                <a class="btn btn-sm" href="mailto:${esc(l.email)}?subject=${encodeURIComponent('Nodo — ' + l.plan)}&body=${msgFollow}">Correo</a>
+              </div>
+              <div class="log-list">${(l.logs || []).slice(0, 4).map(lg => `<div class="log-item"><strong>${esc(lg.channel)}</strong> &bull; ${esc(lg.outcome)} <span class="muted">(${esc(lg.by)} &bull; ${esc(lg.at)})</span></div>`).join('')}</div>
+            </div>
+          </div>`;
+        }).join('') : '<p class="muted">No hay prospectos que coincidan con el filtro.</p>'}
+      `;
+    }
+
+    function saveLeadGestion(id) {
+      const lead = state.leads.find(x => x.id === id); if (!lead) return;
+      lead.status = document.getElementById(`status_${id}`).value;
+      lead.nextFollowUp = document.getElementById(`date_${id}`).value;
+      const assignEl = document.getElementById(`assign_${id}`); if (assignEl) lead.assignedTo = assignEl.value;
+      const note = document.getElementById(`note_${id}`).value.trim() || `Estado actualizado a ${lead.status}`;
+      lead.logs = lead.logs || [];
+      lead.logs.unshift({ at: new Date().toLocaleString(), by: state.sessionUser.username, channel: 'CRM', outcome: note });
+      logAudit(`Gestión lead ${lead.name}: ${lead.status}`); saveState(); syncAdminView(); toast('Gestión guardada');
+    }
+    function toggleTask(id) { const l = state.leads.find(x => x.id === id); if (!l) return; l.taskDone = !l.taskDone; saveState(); syncAdminView(); }
+    function deleteLead(id) { if (!confirm('¿Eliminar prospecto?')) return; state.leads = state.leads.filter(x => x.id !== id); saveState(); syncAdminView(); }
+
+    function importLeadsCsv(e) {
+      const file = e.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const lines = String(reader.result || '').split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+        let added = 0;
+        for (let i = 1; i < lines.length; i++) {
+          const [name, email, phone, segment, plan, budget] = lines[i].split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/).map(c => c.replace(/^"|"$/g, '').trim());
+          if (!name && !phone) continue;
+          state.leads.unshift({
+            id: 'l_csv_' + Date.now() + '_' + i, name: name || 'Sin nombre', email: email || '', phone: phone || '',
+            segment: segment || 'Emprendedor', plan: plan || (state.plans[0]?.name || 'Presencia Base'), budget: Number(budget || 0),
+            notes: 'Importado desde CSV', assignedTo: state.sessionUser.username,
+            status: state.config.gestionOptions[0] || 'Pendiente llamada', taskDone: false, nextFollowUp: todayISO(),
+            createdAt: new Date().toLocaleString(), logs: [{ at: new Date().toLocaleString(), by: state.sessionUser.username, channel: 'CSV', outcome: 'Importación masiva' }]
+          });
+          added++;
+        }
+        logAudit(`Importó ${added} prospectos desde CSV`); saveState(); syncAdminView(); toast(`Importados ${added}`);
+      };
+      reader.readAsText(file); e.target.value = '';
+    }
+
+    function exportLeadsCsv() {
+      const headers = ['id','nombre','email','telefono','segmento','plan','presupuesto','asignado','estado','proximo_seguimiento','creado'];
+      const rows = state.leads.map(l => headers.map(h => `"${String({ id:l.id, nombre:l.name, email:l.email, telefono:l.phone, segmento:l.segment, plan:l.plan, presupuesto:l.budget, asignado:l.assignedTo, estado:l.status, proximo_seguimiento:l.nextFollowUp || '', creado:l.createdAt }[h] ?? '').replace(/"/g, '""')}"`).join(','));
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([[headers.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' })); a.download = 'nodo_leads.csv'; a.click();
+    }
+
+    function renderPlansTab(box) {
+      box.innerHTML = `
+        <div class="card" style="margin-bottom:14px;">
+          <h4 style="margin-bottom:10px;">Nuevo plan</h4>
+          <div class="grid-3">
+            <div class="field"><label>Nombre</label><input id="newPlanName" /></div>
+            <div class="field"><label>Precio (MXN)</label><input id="newPlanPrice" type="number" value="5000" /></div>
+            <div class="field"><label>Descripción</label><input id="newPlanDesc" /></div>
+          </div>
+          <button type="button" class="btn btn-sm btn-primary" onclick="addPlan()">Agregar plan</button>
+        </div>
+        ${state.plans.map(p => `<div class="lead-card"><div class="grid-3"><div class="field"><label>Nombre</label><input id="pn_${p.id}" value="${esc(p.name)}" /></div><div class="field"><label>Precio MXN</label><input id="pp_${p.id}" type="number" value="${Number(p.price || 0)}" /></div><div class="field"><label>Descripción</label><input id="pd_${p.id}" value="${esc(p.desc)}" /></div></div><div style="display:flex;gap:8px;"><button type="button" class="btn btn-sm btn-ok" onclick="savePlan('${p.id}')">Guardar</button><button type="button" class="btn btn-sm btn-danger" onclick="deletePlan('${p.id}')">Eliminar</button></div></div>`).join('')}
+      `;
+    }
+    function addPlan() { const name = document.getElementById('newPlanName').value.trim(); if (!name) return; state.plans.push({ id: 'p_' + Date.now(), name, price: Number(document.getElementById('newPlanPrice').value || 0), desc: document.getElementById('newPlanDesc').value.trim() }); saveState(); renderPublic(); syncAdminView(); toast('Plan agregado'); }
+    function savePlan(id) { const p = state.plans.find(x => x.id === id); if (!p) return; p.name = document.getElementById(`pn_${id}`).value.trim(); p.price = Number(document.getElementById(`pp_${id}`).value || 0); p.desc = document.getElementById(`pd_${id}`).value.trim(); saveState(); renderPublic(); syncAdminView(); toast('Plan actualizado'); }
+    function deletePlan(id) { state.plans = state.plans.filter(x => x.id !== id); saveState(); renderPublic(); syncAdminView(); }
+
+    function renderPortfolioFaqTab(box) {
+      box.innerHTML = `
+        <div class="card" style="margin-bottom:14px;">
+          <h4 style="margin-bottom:10px;">Agregar caso de éxito</h4>
+          <div class="grid-2"><div class="field"><label>Título</label><input id="pfTitle" /></div><div class="field"><label>Sector</label><input id="pfSector" /></div><div class="field"><label>Resultado</label><input id="pfResult" /></div><div class="field"><label>Enlace</label><input id="pfLink" /></div></div>
+          <button type="button" class="btn btn-sm btn-primary" onclick="addPortfolio()">Agregar caso</button>
+        </div>
+        ${(state.portfolio || []).map(pf => `<div class="lead-card lead-top"><div><strong>${esc(pf.title)}</strong> <span class="badge">${esc(pf.sector)}</span><div class="muted">${esc(pf.result)}</div></div><button type="button" class="btn btn-sm btn-danger" onclick="deletePortfolio('${pf.id}')">Borrar</button></div>`).join('')}
+        <div class="card" style="margin:18px 0 14px;"><h4 style="margin-bottom:10px;">Agregar FAQ</h4><div class="grid-2"><div class="field"><label>Pregunta</label><input id="faqQ" /></div><div class="field"><label>Respuesta</label><input id="faqA" /></div></div><button type="button" class="btn btn-sm btn-primary" onclick="addFaq()">Agregar FAQ</button></div>
+        ${(state.faqs || []).map(f => `<div class="lead-card lead-top"><div><strong>${esc(f.q)}</strong><div class="muted">${esc(f.a)}</div></div><button type="button" class="btn btn-sm btn-danger" onclick="deleteFaq('${f.id}')">Borrar</button></div>`).join('')}
+      `;
+    }
+    function addPortfolio() { const t = document.getElementById('pfTitle').value.trim(); if (!t) return; state.portfolio.unshift({ id: 'pf_' + Date.now(), title: t, sector: document.getElementById('pfSector').value.trim() || 'PYME', result: document.getElementById('pfResult').value.trim(), link: document.getElementById('pfLink').value.trim() }); saveState(); renderPublic(); syncAdminView(); }
+    function deletePortfolio(id) { state.portfolio = state.portfolio.filter(x => x.id !== id); saveState(); renderPublic(); syncAdminView(); }
+    function addFaq() { const q = document.getElementById('faqQ').value.trim(), a = document.getElementById('faqA').value.trim(); if (!q || !a) return; state.faqs.push({ id: 'f_' + Date.now(), q, a }); saveState(); renderPublic(); syncAdminView(); }
+    function deleteFaq(id) { state.faqs = state.faqs.filter(x => x.id !== id); saveState(); renderPublic(); syncAdminView(); }
+
+    function uploadAdPhoto(e) {
+      const file = e.target.files[0]; if (!file) return;
+      const r = new FileReader();
+      r.onload = () => { document.getElementById('adImg').value = r.result; toast('Imagen cargada'); };
+      r.readAsDataURL(file);
+    }
+
+    function renderAdsTab(box) {
+      box.innerHTML = `
+        <div class="card" style="margin-bottom:14px;">
+          <h4 style="margin-bottom:10px;">Nuevo anuncio (con carrusel portada)</h4>
+          <div class="grid-2">
+            <div class="field"><label>Título</label><input id="adTitle" /></div>
+            <div class="field"><label>Ubicación</label><select id="adPlace"><option value="section">Portada / Carrusel principal</option><option value="banner">Banner superior</option><option value="popup">Popup flotante</option></select></div>
+            <div class="field"><label>Imagen URL (opcional)</label><input id="adImg" placeholder="https://..." /></div>
+            <div class="field"><label>O subir foto desde tu equipo</label><input type="file" accept="image/*" onchange="uploadAdPhoto(event)" /></div>
+            <div class="field"><label>Texto del botón (opcional)</label><input id="adCtaLabel" placeholder="Cotizar ahora" /></div>
+            <div class="field"><label>Enlace del botón (opcional)</label><input id="adCtaUrl" placeholder="#cotizar" /></div>
+            <div class="field" style="grid-column:1/-1;"><label>Texto</label><input id="adBody" /></div>
+          </div>
+          <button type="button" class="btn btn-sm btn-primary" onclick="addAd()">Publicar anuncio</button>
+        </div>
+        ${state.announcements.map(a => `<div class="lead-card lead-top"><div><strong>${esc(a.title)}</strong> <span class="badge">${esc(a.placement)}</span><div class="muted">${esc(a.body)}</div></div><div style="display:flex;gap:6px;"><button type="button" class="btn btn-sm ${a.active ? 'btn-ok' : ''}" onclick="toggleAd('${a.id}')">${a.active ? 'Activo' : 'Inactivo'}</button><button type="button" class="btn btn-sm btn-danger" onclick="deleteAd('${a.id}')">Borrar</button></div></div>`).join('')}
+      `;
+    }
+    function addAd() {
+      const title = document.getElementById('adTitle').value.trim(), body = document.getElementById('adBody').value.trim();
+      if (!title || !body) return toast('Completa título y texto');
+      state.announcements.unshift({
+        id: 'a_' + Date.now(), title, body,
+        placement: document.getElementById('adPlace').value,
+        image: document.getElementById('adImg').value.trim(),
+        ctaLabel: document.getElementById('adCtaLabel').value.trim(),
+        ctaUrl: document.getElementById('adCtaUrl').value.trim() || '#cotizar',
+        active: true
+      });
+      state.carouselIdx = 0; logAudit(`Publicó anuncio: ${title}`); saveState(); renderPublic(); syncAdminView(); toast('Anuncio publicado');
+    }
+    function toggleAd(id) { const a = state.announcements.find(x => x.id === id); if (!a) return; a.active = !a.active; saveState(); renderPublic(); syncAdminView(); }
+    function deleteAd(id) { state.announcements = state.announcements.filter(x => x.id !== id); saveState(); renderPublic(); syncAdminView(); }
+
+    function uploadDirectorPhoto(e) {
+      const file = e.target.files[0]; if (!file) return;
+      const r = new FileReader();
+      r.onload = () => { state.about.directorPhoto = r.result; document.getElementById('abtPhoto').value = r.result; saveState(); renderPublic(); toast('Foto cargada'); };
+      r.readAsDataURL(file);
+    }
+
+    function renderAboutTab(box) {
+      const a = state.about, m = a.metrics || [];
+      box.innerHTML = `
+        <div class="card">
+          <h4 style="margin-bottom:12px;">Editar Sobre Nosotros, Misión, Visión, Métricas y Director</h4>
+          <div class="grid-2">
+            <div class="field"><label>Título</label><input id="abtTitle" value="${esc(a.title)}" /></div>
+            <div class="field"><label>Subtítulo</label><input id="abtSub" value="${esc(a.subtitle)}" /></div>
+            <div class="field"><label>Misión</label><textarea id="abtMission" rows="3">${esc(a.mission)}</textarea></div>
+            <div class="field"><label>Visión</label><textarea id="abtVision" rows="3">${esc(a.vision)}</textarea></div>
+            <div class="field"><label>Cargo</label><input id="abtRole" value="${esc(a.directorRole)}" /></div>
+            <div class="field"><label>Nombre</label><input id="abtName" value="${esc(a.directorName)}" /></div>
+            <div class="field"><label>Foto URL</label><input id="abtPhoto" value="${esc(a.directorPhoto)}" /></div>
+            <div class="field"><label>Subir foto</label><input type="file" accept="image/*" onchange="uploadDirectorPhoto(event)" /></div>
+            <div class="field"><label>Contacto</label><input id="abtContact" value="${esc(a.directorContact)}" /></div>
+            <div class="field"><label>Biografía</label><textarea id="abtBio" rows="2">${esc(a.directorBio)}</textarea></div>
+          </div>
+          <div class="grid-3">${[0,1,2].map(i => `<div class="card" style="background:var(--surface-2);padding:12px;"><div class="field"><label>Valor #${i+1}</label><input id="mv_${i}" value="${esc(m[i]?.value || '')}" /></div><div class="field"><label>Etiqueta #${i+1}</label><input id="ml_${i}" value="${esc(m[i]?.label || '')}" /></div></div>`).join('')}</div>
+          <button type="button" class="btn btn-primary" style="margin-top:14px;" onclick="saveAbout()">Guardar Sobre Nosotros</button>
+        </div>
+      `;
+    }
+    function saveAbout() {
+      const metrics = [0,1,2].map(i => ({ value: document.getElementById(`mv_${i}`).value.trim(), label: document.getElementById(`ml_${i}`).value.trim() })).filter(x => x.value || x.label);
+      state.about = { title: document.getElementById('abtTitle').value.trim() || 'Sobre Nosotros', subtitle: document.getElementById('abtSub').value.trim(), mission: document.getElementById('abtMission').value.trim(), vision: document.getElementById('abtVision').value.trim(), directorRole: document.getElementById('abtRole').value.trim() || 'Director de Operaciones — Nodo Servicios Digitales', directorName: document.getElementById('abtName').value.trim(), directorPhoto: document.getElementById('abtPhoto').value.trim(), directorContact: document.getElementById('abtContact').value.trim(), directorBio: document.getElementById('abtBio').value.trim(), metrics };
+      logAudit('Actualizó Sobre Nosotros'); saveState(); renderPublic(); syncAdminView(); toast('Guardado');
+    }
+
+    function renderUsersTab(box) {
+      box.innerHTML = `
+        <div class="card" style="margin-bottom:14px;"><h4 style="margin-bottom:10px;">Crear usuario</h4><div class="grid-2"><div class="field"><label>Nombre</label><input id="uName" /></div><div class="field"><label>Usuario</label><input id="uUser" /></div><div class="field"><label>Contraseña inicial</label><input id="uPass" type="password" autocomplete="new-password" /></div><div class="field"><label>Rol</label><select id="uRole"><option value="vendedor">vendedor</option><option value="supervisor">supervisor</option><option value="admin">admin</option></select></div></div><button type="button" class="btn btn-sm btn-primary" onclick="addUser()">Crear</button></div>
+        <div class="card"><table><thead><tr><th>Nombre</th><th>Usuario</th><th>Rol</th><th>Estado</th><th>Nueva contraseña</th><th>Acciones</th></tr></thead><tbody>${state.users.map(u => `<tr><td>${esc(u.name)}</td><td>@${esc(u.username)}</td><td>${esc(u.role)}</td><td>${u.active ? 'Activo' : 'Suspendido'}</td><td><input id="pwd_${u.id}" type="password" placeholder="Nueva clave..." autocomplete="new-password" style="width:150px;background:var(--surface-2);border:1px solid var(--border);color:var(--text);padding:5px 8px;border-radius:8px;" /></td><td style="display:flex;gap:6px;flex-wrap:wrap;"><button type="button" class="btn btn-sm btn-ok" onclick="changeUserPassword('${u.id}')">Cambiar clave</button>${u.username !== 'admin' ? `<button type="button" class="btn btn-sm" onclick="toggleUser('${u.id}')">${u.active ? 'Suspender' : 'Activar'}</button>` : ''}</td></tr>`).join('')}</tbody></table></div>
+      `;
+    }
+    async function addUser() {
+      const name = document.getElementById('uName').value.trim(), username = document.getElementById('uUser').value.trim(), rawPass = document.getElementById('uPass').value, role = document.getElementById('uRole').value;
+      if (!name || !username || !rawPass) return; if (state.users.some(u => u.username === username)) return toast('Usuario ya existe');
+      state.users.push({ id: 'u_' + Date.now(), name, username, passwordHash: await hashPassword(rawPass), role, active: true });
+      logAudit(`Creó usuario @${username}`); saveState(); syncAdminView(); toast('Usuario creado');
+    }
+    async function changeUserPassword(id) {
+      const inp = document.getElementById(`pwd_${id}`); if (!inp || inp.value.length < 4) return toast('Mínimo 4 caracteres');
+      const u = state.users.find(x => x.id === id); if (!u) return; u.passwordHash = await hashPassword(inp.value); inp.value = '';
+      logAudit(`Actualizó clave de @${u.username}`); saveState(); toast('Clave actualizada');
+    }
+    function toggleUser(id) { const u = state.users.find(x => x.id === id); if (!u) return; u.active = !u.active; saveState(); syncAdminView(); }
+
+    function renderConfigTab(box) {
+      const c = state.config;
+      box.innerHTML = `<div class="card"><h4 style="margin-bottom:12px;">Configuración general</h4><div class="grid-2"><div class="field"><label>Marca</label><input id="cfgBrand" value="${esc(c.brandName)}" /></div><div class="field"><label>Correo</label><input id="cfgEmail" value="${esc(c.contactEmail)}" /></div><div class="field"><label>WhatsApp</label><input id="cfgWa" value="${esc(c.whatsapp)}" /></div><div class="field"><label>Meta MXN</label><input id="cfgGoal" type="number" value="${Number(c.dailyGoal || 0)}" /></div><div class="field"><label>Color acento</label><input id="cfgAccent" type="color" value="${esc(c.accentColor || '#38bdf8')}" /></div><div class="field"><label>Mantenimiento</label><select id="cfgMaint"><option value="0" ${!c.maintenance ? 'selected' : ''}>Desactivado</option><option value="1" ${c.maintenance ? 'selected' : ''}>Activado</option></select></div><div class="field" style="grid-column:1/-1;"><label>Título Hero</label><input id="cfgHeroTitle" value="${esc(c.heroTitle)}" /></div><div class="field" style="grid-column:1/-1;"><label>Mensaje mantenimiento</label><input id="cfgMaintMsg" value="${esc(c.maintenanceMsg)}" /></div></div><button type="button" class="btn btn-primary" onclick="saveConfig()">Guardar cambios</button></div>`;
+    }
+    function saveConfig() {
+      const c = state.config; c.brandName = document.getElementById('cfgBrand').value.trim() || 'Nodo'; c.contactEmail = document.getElementById('cfgEmail').value.trim(); c.whatsapp = document.getElementById('cfgWa').value.trim(); c.dailyGoal = Number(document.getElementById('cfgGoal').value || 0); c.accentColor = document.getElementById('cfgAccent').value; c.maintenance = document.getElementById('cfgMaint').value === '1'; c.heroTitle = document.getElementById('cfgHeroTitle').value.trim(); c.maintenanceMsg = document.getElementById('cfgMaintMsg').value.trim();
+      logAudit('Actualizó configuración'); saveState(); renderPublic(); syncAdminView(); toast('Guardado');
+    }
+    function renderAuditTab(box) {
+      box.innerHTML = `<div class="card"><table><thead><tr><th>Fecha</th><th>Usuario</th><th>Acción</th></tr></thead><tbody>${state.audit.slice(0, 80).map(a => `<tr><td>${esc(a.at)}</td><td>@${esc(a.user)}</td><td>${esc(a.action)}</td></tr>`).join('')}</tbody></table></div>`;
+    }
+
+    (async function init() { await ensureHashedPasswords(); renderPublic(); })();
+  </script>
+</body>
+</html>
