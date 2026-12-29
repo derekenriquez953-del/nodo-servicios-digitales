@@ -20,16 +20,17 @@
       --border: rgba(148,163,184,0.16);
       --radius: 14px;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { max-width: 100%; overflow-x: hidden; }
     body {
       font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.55;
-      overflow-x: hidden;
     }
     a { color: var(--accent); text-decoration: none; }
     button, input, select, textarea { font-family: inherit; }
+    img { max-width: 100%; height: auto; }
     .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
 
     /* Announcements */
@@ -41,11 +42,11 @@
       font-size: 0.92rem;
     }
 
-    /* Editorial Hero Carousel (tipo portada institucional) */
+    /* Editorial Hero Carousel */
     .hero-carousel {
       position: relative;
       width: 100%;
-      height: clamp(360px, 54vh, 540px);
+      height: clamp(320px, 54vh, 540px);
       border-radius: 18px;
       overflow: hidden;
       border: 1px solid var(--border);
@@ -71,7 +72,7 @@
       position: relative;
       z-index: 2;
       width: 100%;
-      padding: clamp(24px, 4vw, 48px) clamp(56px, 7vw, 84px);
+      padding: clamp(20px, 4vw, 48px) clamp(52px, 7vw, 84px);
       background: linear-gradient(180deg, rgba(8,12,20,0.08) 0%, rgba(8,12,20,0.72) 55%, rgba(8,12,20,0.95) 100%);
     }
     .hero-carousel-tag {
@@ -87,7 +88,7 @@
       margin-bottom: 10px;
     }
     .hero-carousel-title {
-      font-size: clamp(1.6rem, 3.6vw, 2.85rem);
+      font-size: clamp(1.5rem, 3.6vw, 2.85rem);
       font-weight: 900;
       line-height: 1.08;
       max-width: 780px;
@@ -105,21 +106,21 @@
       top: 50%;
       transform: translateY(-50%);
       z-index: 4;
-      width: 44px;
-      height: 54px;
+      width: 42px;
+      height: 52px;
       border: none;
       border-radius: 10px;
       background: rgba(245, 158, 11, 0.92);
       color: #08101c;
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       font-weight: 900;
       cursor: pointer;
       display: grid;
       place-items: center;
       box-shadow: 0 10px 24px rgba(0,0,0,0.4);
     }
-    .carousel-arrow.prev { left: 14px; }
-    .carousel-arrow.next { right: 14px; }
+    .carousel-arrow.prev { left: 12px; }
+    .carousel-arrow.next { right: 12px; }
     .carousel-dots {
       position: absolute;
       left: 50%;
@@ -148,7 +149,7 @@
       background: rgba(8,12,20,0.88);
       border-bottom: 1px solid var(--border);
     }
-    .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 12px; }
+    .nav { display: flex; align-items: center; justify-content: space-between; min-height: 68px; gap: 12px; flex-wrap: wrap; padding: 8px 0; }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; cursor: pointer; }
     .brand-badge {
       width: 36px; height: 36px; border-radius: 10px;
@@ -161,7 +162,7 @@
     .btn {
       border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
       padding: 9px 14px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 0.9rem;
-      transition: .16s ease; display: inline-flex; align-items: center; gap: 6px;
+      transition: .16s ease; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
     .btn:hover { transform: translateY(-1px); border-color: rgba(248,250,252,0.3); }
     .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #05101d; border: none; }
@@ -171,8 +172,8 @@
     .btn-danger { background: rgba(239,68,68,0.16); border-color: rgba(239,68,68,0.45); color: #fca5a5; }
 
     /* Hero & Cards */
-    .hero { padding: 44px 0 32px; display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 26px; align-items: center; }
-    .hero h1 { font-size: clamp(2rem, 4.5vw, 3.1rem); line-height: 1.1; margin-bottom: 14px; }
+    .hero { padding: 40px 0 28px; display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 26px; align-items: center; }
+    .hero h1 { font-size: clamp(1.9rem, 4.5vw, 3.1rem); line-height: 1.1; margin-bottom: 14px; }
     .hero p { color: var(--muted); font-size: 1.03rem; margin-bottom: 22px; }
     .pill {
       display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px;
@@ -184,7 +185,7 @@
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
     @media (max-width: 920px) { .hero, .grid-3, .grid-2 { grid-template-columns: 1fr; } }
 
-    section { padding: 34px 0; }
+    section { padding: 32px 0; }
     h2.section-title { font-size: 1.65rem; margin-bottom: 6px; }
     p.section-sub { color: var(--muted); margin-bottom: 20px; }
     .price { font-size: 1.95rem; font-weight: 800; margin: 10px 0; }
@@ -208,11 +209,11 @@
     details.faq-item p { margin-top: 8px; color: var(--muted); font-size: 0.92rem; }
 
     /* Dedicated About Page */
-    .about-page { display: none; padding: 44px 0 64px; min-height: 72vh; }
+    .about-page { display: none; padding: 40px 0 64px; min-height: 72vh; }
     .about-page.active { display: block; }
     .about-hero {
       background: linear-gradient(135deg, rgba(56,189,248,0.12), rgba(99,102,241,0.14));
-      border: 1px solid var(--border); border-radius: 18px; padding: 30px; margin-bottom: 22px;
+      border: 1px solid var(--border); border-radius: 18px; padding: 28px; margin-bottom: 22px;
     }
     .metrics-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 20px; }
     @media (max-width: 640px) { .metrics-grid { grid-template-columns: 1fr; } }
@@ -277,6 +278,7 @@
     .log-list { margin-top: 8px; display: grid; gap: 5px; font-size: 0.82rem; }
     .log-item { padding: 6px 9px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border); }
 
+    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
     th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border); }
     .toast {
@@ -286,6 +288,13 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     footer { border-top: 1px solid var(--border); padding: 26px 0; color: var(--muted); font-size: 0.88rem; }
+
+    @media (max-width: 768px) {
+      .hero-carousel { height: 290px; }
+      .hero-carousel-overlay { padding: 16px 46px 32px 16px; }
+      .carousel-arrow { width: 34px; height: 42px; font-size: 1.2rem; }
+      .modal { padding: 14px; border-radius: 14px; }
+    }
   </style>
 </head>
 <body>
@@ -487,13 +496,24 @@
 
   <div class="toast" id="toast"></div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
+    const SUPABASE_URL = 'https://hbofjgipmjgebzcjjvzw.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_Wm1QhtBLD4HvfstFeuXXIg_xNnu1Wgd';
+    const sb = (window.supabase && SUPABASE_KEY && !SUPABASE_KEY.startsWith('TU_'))
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+      : null;
+
     const STORAGE_KEY = 'nodo_suite_pro_v4';
     const LEGACY_KEY = 'nodo_suite_pro_v3_sec';
     const SESSION_LOCK_KEY = 'nodo_active_session_lock';
     const TAB_TOKEN = 'tab_' + Math.random().toString(36).slice(2) + '_' + Date.now();
     const MAX_LOGIN_ATTEMPTS = 5;
     const LOCK_MS = 60000;
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
 
     function hashFallback(str) {
       let h = 2166136261;
@@ -584,7 +604,7 @@
         { id: 'p3', name: 'Portal Gobierno / Medida', price: 18000, desc: 'Arquitectura institucional, accesibilidad y póliza SLA.' }
       ],
       announcements: [
-        { id: 'a1', title: 'Arranque Nodo .com', body: 'Primer mes de soporte incluido en planes para emprendedores.', placement: 'banner', image: '', ctaLabel: '', ctaUrl: '', active: true },
+        { id: 'a1', title: 'Arranque Nodo .com', body: 'Primer mes de soporte incluido en planes para emprendedores.', placement: 'banner', image: 'anuncio.jpeg', ctaLabel: '', ctaUrl: '', active: true },
         { id: 'a2', title: 'Despliegue rápido para PYMES y Gobierno', body: 'Sitios optimizados, SSL, CRM integrado y soporte directo 24/7.', placement: 'section', image: '', ctaLabel: 'Cotizar ahora', ctaUrl: '#cotizar', active: true }
       ],
       users: [
@@ -644,6 +664,73 @@
 
     let state = loadState();
 
+    function saveState(syncCloud = false) {
+      const toSave = { ...state, sessionUser: null };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+      if (syncCloud) savePortalToCloud();
+    }
+
+    async function savePortalToCloud() {
+      if (!sb) return;
+      const banner = state.announcements.find(a => a.placement === 'banner');
+      const payload = {
+        id: 'main',
+        titulo: state.config.brandName || 'Nodo',
+        banner_url: banner?.image || 'anuncio.jpeg',
+        anuncio_activo: banner ? Boolean(banner.active) : true,
+        contenido_json: {
+          config: state.config,
+          plans: state.plans,
+          portfolio: state.portfolio,
+          faqs: state.faqs,
+          addons: state.addons,
+          about: state.about,
+          announcements: state.announcements
+        },
+        updated_at: new Date().toISOString()
+      };
+      const { error } = await sb.from('portal_config').upsert(payload);
+      if (error) showToast('Error al publicar en Supabase: ' + error.message);
+      else showToast('Portal sincronizado en Supabase.');
+    }
+
+    async function syncPublicFromCloud() {
+      if (!sb) return;
+      try {
+        const { data, error } = await sb
+          .from('portal_config')
+          .select('titulo, banner_url, anuncio_activo, contenido_json')
+          .eq('id', 'main')
+          .single();
+        if (error || !data) return;
+
+        const cloud = (data.contenido_json && typeof data.contenido_json === 'object') ? data.contenido_json : {};
+        state.config = {
+          ...state.config,
+          ...(cloud.config || {}),
+          brandName: data.titulo || cloud.config?.brandName || state.config.brandName
+        };
+        if (Array.isArray(cloud.plans)) state.plans = cloud.plans;
+        if (Array.isArray(cloud.portfolio)) state.portfolio = cloud.portfolio;
+        if (Array.isArray(cloud.faqs)) state.faqs = cloud.faqs;
+        if (Array.isArray(cloud.addons)) state.addons = cloud.addons;
+        if (cloud.about && typeof cloud.about === 'object') state.about = { ...state.about, ...cloud.about };
+        if (Array.isArray(cloud.announcements)) {
+          state.announcements = cloud.announcements;
+        } else if (data.banner_url) {
+          const firstBanner = state.announcements.find(a => a.placement === 'banner');
+          if (firstBanner) {
+            firstBanner.image = data.banner_url;
+            firstBanner.active = Boolean(data.anuncio_activo);
+          }
+        }
+        saveState(false);
+        renderAll();
+      } catch (e) {
+        console.warn('No se pudo sincronizar portal_config:', e);
+      }
+    }
+
     async function ensureHashedPasswords() {
       let changed = false;
       for (const u of state.users) {
@@ -651,676 +738,500 @@
           u.passwordHash = await hashPassword(u._initPass);
           delete u._initPass;
           changed = true;
-        } else if (u.passwordHash && !u.passwordHash.startsWith('fb_') && !/^[0-9a-f]{64}$/i.test(u.passwordHash)) {
-          u.passwordHash = await hashPassword(u.passwordHash);
-          changed = true;
         }
       }
-      if (changed) saveState();
+      if (changed) saveState(false);
     }
 
-    function saveState() {
-      const clean = {
-        ...state,
-        sessionUser: state.sessionUser ? { username: state.sessionUser.username, name: state.sessionUser.name, role: state.sessionUser.role } : null
-      };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(clean));
-    }
-
-    function toast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(toast._t);
-      toast._t = setTimeout(() => el.classList.remove('show'), 2600);
-    }
-
-    function logAudit(action) {
-      const actor = state.sessionUser ? state.sessionUser.username : 'visitante';
+    function addAudit(action) {
+      const actor = state.sessionUser?.username || 'visitante';
       state.audit.unshift({ at: new Date().toLocaleString(), user: actor, action });
-      state.audit = state.audit.slice(0, 400);
-      saveState();
+      state.audit = state.audit.slice(0, 250);
     }
 
-    function esc(s) {
-      return String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
     }
 
-    function todayISO() { return new Date().toISOString().slice(0, 10); }
+    function applyTheme() {
+      const r = document.documentElement.style;
+      r.setProperty('--bg', state.config.bgColor || '#080c14');
+      r.setProperty('--surface', state.config.surfaceColor || '#101726');
+      r.setProperty('--accent', state.config.accentColor || '#38bdf8');
+      r.setProperty('--accent-2', state.config.accent2Color || '#6366f1');
+    }
 
-    function setPage(page, hashTarget) {
+    function setPage(page) {
       state.activePage = page;
-      const isMaint = !!state.config.maintenance;
-      document.getElementById('publicSite').style.display = (!isMaint && page === 'home') ? 'block' : 'none';
-      document.getElementById('aboutPage').classList.toggle('active', !isMaint && page === 'about');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      if (hashTarget && page === 'home') {
-        setTimeout(() => {
-          const el = document.querySelector(hashTarget);
-          if (el) el.scrollIntoView({ behavior: 'smooth' });
-        }, 60);
-      }
-    }
-
-    function moveCarousel(delta) {
-      const slides = state.announcements.filter(a => a.active && a.placement === 'section');
-      if (!slides.length) return;
-      state.carouselIdx = (state.carouselIdx + delta + slides.length) % slides.length;
-      renderAnnouncements();
-    }
-
-    function goCarousel(idx) {
-      state.carouselIdx = idx;
-      renderAnnouncements();
+      const maint = Boolean(state.config.maintenance && state.sessionUser?.role !== 'admin');
+      document.getElementById('maintenanceScreen').classList.toggle('active', maint);
+      document.getElementById('aboutPage').classList.toggle('active', !maint && page === 'about');
+      document.getElementById('publicSite').style.display = (!maint && page === 'home') ? 'block' : 'none';
     }
 
     function renderAnnouncements() {
-      const { announcements } = state;
-      const bannerSlot = document.getElementById('bannerSlot');
-      const secSlot = document.getElementById('sectionAnnouncements');
-      const popup = document.getElementById('popupAd');
-      bannerSlot.innerHTML = '';
-      secSlot.innerHTML = '';
-      popup.classList.remove('show');
+      const active = state.announcements.filter(a => a.active);
+      const banner = active.find(a => a.placement === 'banner');
+      document.getElementById('bannerSlot').innerHTML = banner
+        ? `<div class="announcement-bar"><strong>${esc(banner.title)}:</strong> ${esc(banner.body)}</div>`
+        : '';
 
-      announcements.filter(a => a.active).forEach(a => {
-        if (a.placement === 'banner') {
-          bannerSlot.innerHTML += `<div class="announcement-bar"><strong>${esc(a.title)}:</strong> ${esc(a.body)}</div>`;
-        } else if (a.placement === 'popup') {
-          document.getElementById('popupTitle').textContent = a.title;
-          document.getElementById('popupBody').textContent = a.body;
-          const pImg = document.getElementById('popupImg');
-          if (a.image) { pImg.src = a.image; pImg.style.display = 'block'; } else { pImg.style.display = 'none'; }
-          popup.classList.add('show');
-        }
-      });
-
-      const slides = announcements.filter(a => a.active && a.placement === 'section');
-      if (slides.length) {
-        const idx = state.carouselIdx % slides.length;
-        const cur = slides[idx];
-        const imgHtml = cur.image ? `<img src="${esc(cur.image)}" alt="${esc(cur.title)}" />` : '';
-        const ctaHtml = cur.ctaLabel
-          ? `<a class="btn btn-primary btn-sm" href="${esc(cur.ctaUrl || '#cotizar')}">${esc(cur.ctaLabel)}</a>`
-          : '';
-        secSlot.innerHTML = `
-          <div class="hero-carousel">
-            <div class="hero-carousel-slide">
-              ${imgHtml}
-              <div class="hero-carousel-overlay">
-                <div class="hero-carousel-tag">Aviso Destacado</div>
-                <div class="hero-carousel-title">${esc(cur.title)}</div>
-                <div class="hero-carousel-body">${esc(cur.body)}</div>
-                ${ctaHtml}
-              </div>
+      const slides = active.filter(a => a.placement === 'section' || a.image);
+      const secEl = document.getElementById('sectionAnnouncements');
+      if (!slides.length) { secEl.innerHTML = ''; return; }
+      const idx = state.carouselIdx % slides.length;
+      const s = slides[idx];
+      secEl.innerHTML = `
+        <div class="hero-carousel">
+          <div class="hero-carousel-slide">
+            ${s.image ? `<img src="${esc(s.image)}" alt="${esc(s.title)}" onerror="this.style.display='none'" />` : ''}
+            <div class="hero-carousel-overlay">
+              <span class="hero-carousel-tag">Destacado</span>
+              <h2 class="hero-carousel-title">${esc(s.title)}</h2>
+              <p class="hero-carousel-body">${esc(s.body)}</p>
+              ${s.ctaLabel ? `<a class="btn btn-primary btn-sm" href="${esc(s.ctaUrl || '#cotizar')}">${esc(s.ctaLabel)}</a>` : ''}
             </div>
-            ${slides.length > 1 ? `
-              <button type="button" class="carousel-arrow prev" onclick="moveCarousel(-1)" aria-label="Anterior">&lsaquo;</button>
-              <button type="button" class="carousel-arrow next" onclick="moveCarousel(1)" aria-label="Siguiente">&rsaquo;</button>
-              <div class="carousel-dots">
-                ${slides.map((_, i) => `<button type="button" class="carousel-dot ${i === idx ? 'active' : ''}" onclick="goCarousel(${i})" aria-label="Slide ${i+1}"></button>`).join('')}
-              </div>
-            ` : ''}
           </div>
-          <div class="carousel-accent-line"></div>
-        `;
+          ${slides.length > 1 ? `
+            <button type="button" class="carousel-arrow prev" id="prevSlideBtn">&lsaquo;</button>
+            <button type="button" class="carousel-arrow next" id="nextSlideBtn">&rsaquo;</button>
+            <div class="carousel-dots">
+              ${slides.map((_, i) => `<button type="button" class="carousel-dot ${i === idx ? 'active' : ''}" data-dot="${i}"></button>`).join('')}
+            </div>
+          ` : ''}
+        </div>
+        <div class="carousel-accent-line"></div>
+      `;
+      document.getElementById('prevSlideBtn')?.addEventListener('click', () => {
+        state.carouselIdx = (idx - 1 + slides.length) % slides.length;
+        renderAnnouncements();
+      });
+      document.getElementById('nextSlideBtn')?.addEventListener('click', () => {
+        state.carouselIdx = (idx + 1) % slides.length;
+        renderAnnouncements();
+      });
+      secEl.querySelectorAll('[data-dot]').forEach(d => d.addEventListener('click', () => {
+        state.carouselIdx = Number(d.dataset.dot);
+        renderAnnouncements();
+      }));
+
+      const pop = active.find(a => a.placement === 'popup');
+      const popBox = document.getElementById('popupAd');
+      if (pop && !sessionStorage.getItem('nodo_popup_closed')) {
+        document.getElementById('popupTitle').textContent = pop.title;
+        document.getElementById('popupBody').textContent = pop.body;
+        const img = document.getElementById('popupImg');
+        if (pop.image) { img.src = pop.image; img.style.display = 'block'; } else img.style.display = 'none';
+        popBox.classList.add('show');
+      } else {
+        popBox.classList.remove('show');
       }
     }
 
-    function renderDirectorHtml() {
-      const a = state.about;
-      const initials = (a.directorName || 'DO').split(/\s+/).slice(0, 2).map(x => x[0] || '').join('').toUpperCase() || 'DO';
-      const avatar = a.directorPhoto
-        ? `<img class="director-avatar" src="${esc(a.directorPhoto)}" alt="${esc(a.directorName)}" />`
-        : `<div class="director-avatar">${esc(initials)}</div>`;
-      return `
-        ${avatar}
-        <div>
-          <div class="badge" style="margin-bottom:8px;">${esc(a.directorRole || 'Director de Operaciones — Nodo Servicios Digitales')}</div>
-          <h3 style="font-size:1.3rem;">${esc(a.directorName || '')}</h3>
-          <p class="muted" style="margin-top:6px;">${esc(a.directorBio || '')}</p>
-          ${a.directorContact ? `<div class="muted" style="margin-top:8px;">Contacto directo: <strong>${esc(a.directorContact)}</strong></div>` : ''}
-        </div>
-      `;
-    }
-
-    function recalcEstimate() {
-      const planName = document.getElementById('quotePlanSelect').value;
-      const plan = state.plans.find(p => p.name === planName);
-      let total = plan ? Number(plan.price || 0) : 0;
-      document.querySelectorAll('#addonsContainer input[type="checkbox"]:checked').forEach(cb => {
-        total += Number(cb.dataset.price || 0);
-      });
+    function updateQuoteCalc() {
+      const selPlan = state.plans.find(p => p.name === document.getElementById('quotePlanSelect').value) || state.plans[0];
+      const base = Number(selPlan?.price || 0);
+      let extras = 0;
+      document.querySelectorAll('#addonsContainer input:checked').forEach(cb => { extras += Number(cb.dataset.price || 0); });
+      const total = base + extras;
       document.getElementById('calcTotalLabel').textContent = `$${total.toLocaleString()} MXN`;
       document.getElementById('quoteBudgetInput').value = total;
     }
 
     function renderPublic() {
-      const { config, plans, about, portfolio, faqs, addons } = state;
-      document.documentElement.style.setProperty('--bg', config.bgColor || '#080c14');
-      document.documentElement.style.setProperty('--surface', config.surfaceColor || '#101726');
-      document.documentElement.style.setProperty('--accent', config.accentColor || '#38bdf8');
-      document.documentElement.style.setProperty('--accent-2', config.accent2Color || '#6366f1');
+      const c = state.config;
+      document.getElementById('brandName').textContent = c.brandName;
+      document.getElementById('brandSub').textContent = c.brandSub;
+      document.getElementById('heroPill').textContent = c.heroPill;
+      document.getElementById('heroTitle').textContent = c.heroTitle;
+      document.getElementById('heroSubtitle').textContent = c.heroSubtitle;
+      document.getElementById('heroCtaPrimary').textContent = c.heroCtaPrimary;
+      document.getElementById('heroCtaSecondary').textContent = c.heroCtaSecondary;
+      document.getElementById('sideCardTitle').textContent = c.sideCardTitle;
+      document.getElementById('sideCardBody').textContent = c.sideCardBody;
+      document.getElementById('sideCardList').innerHTML = (c.sideCardBullets || []).map(b => `<li>&#10003; ${esc(b)}</li>`).join('');
+      document.getElementById('plansTitle').textContent = c.plansTitle;
+      document.getElementById('plansSub').textContent = c.plansSub;
+      document.getElementById('quoteTitle').textContent = c.quoteTitle;
+      document.getElementById('quoteSub').textContent = c.quoteSub;
+      document.getElementById('maintenanceMsg').textContent = c.maintenanceMsg;
+      document.getElementById('footerLeft').textContent = c.footerLeft;
+      document.getElementById('contactEmailLabel').textContent = c.contactEmail;
 
-      document.getElementById('brandName').textContent = config.brandName;
-      document.getElementById('brandSub').textContent = config.brandSub || '';
-      document.getElementById('footerLeft').textContent = config.footerLeft || '';
-      document.getElementById('contactEmailLabel').textContent = config.contactEmail;
-      document.getElementById('heroPill').textContent = config.heroPill || '';
-      document.getElementById('heroTitle').textContent = config.heroTitle;
-      document.getElementById('heroSubtitle').textContent = config.heroSubtitle;
-      document.getElementById('heroCtaPrimary').textContent = config.heroCtaPrimary || 'Solicitar cotización';
-      document.getElementById('heroCtaSecondary').textContent = config.heroCtaSecondary || 'Ver planes';
-      document.getElementById('sideCardTitle').textContent = config.sideCardTitle || '';
-      document.getElementById('sideCardBody').textContent = config.sideCardBody || '';
-      document.getElementById('sideCardList').innerHTML = (config.sideCardBullets || [])
-        .map(b => `<li>&#10003; ${esc(b)}</li>`).join('');
-      document.getElementById('plansTitle').textContent = config.plansTitle || 'Planes y servicios';
-      document.getElementById('plansSub').textContent = config.plansSub || '';
-      document.getElementById('quoteTitle').textContent = config.quoteTitle || 'Cotiza tu proyecto';
-      document.getElementById('quoteSub').textContent = config.quoteSub || '';
-      document.getElementById('maintenanceMsg').textContent = config.maintenanceMsg;
-
-      document.getElementById('aboutTitle').textContent = about.title || 'Sobre Nosotros';
-      document.getElementById('aboutSubtitle').textContent = about.subtitle || '';
-      document.getElementById('aboutMissionText').textContent = about.mission || '';
-      document.getElementById('aboutVisionText').textContent = about.vision || '';
-      document.getElementById('aboutMetricsGrid').innerHTML = (about.metrics || []).map(m => `
-        <div class="metric-card"><div class="big">${esc(m.value)}</div><div class="muted">${esc(m.label)}</div></div>
+      document.getElementById('plansGrid').innerHTML = state.plans.map(p => `
+        <div class="card">
+          <h3>${esc(p.name)}</h3>
+          <div class="price">$${Number(p.price).toLocaleString()} <span class="muted" style="font-size:.9rem;">MXN</span></div>
+          <p class="muted" style="margin-bottom:14px;">${esc(p.desc)}</p>
+          <a href="#cotizar" class="btn btn-primary btn-sm select-plan-btn" data-plan="${esc(p.name)}">Elegir plan</a>
+        </div>
       `).join('');
-      document.getElementById('directorCard').innerHTML = renderDirectorHtml();
+      document.querySelectorAll('.select-plan-btn').forEach(btn => btn.addEventListener('click', () => {
+        document.getElementById('quotePlanSelect').value = btn.dataset.plan;
+        updateQuoteCalc();
+      }));
 
-      const maint = document.getElementById('maintenanceScreen');
-      maint.classList.toggle('active', !!config.maintenance);
-      if (config.maintenance) {
-        document.getElementById('publicSite').style.display = 'none';
-        document.getElementById('aboutPage').classList.remove('active');
-      } else {
-        setPage(state.activePage || 'home');
-      }
-
-      const plansGrid = document.getElementById('plansGrid');
-      const quoteSelect = document.getElementById('quotePlanSelect');
-      plansGrid.innerHTML = '';
-      quoteSelect.innerHTML = '';
-      plans.forEach(p => {
-        plansGrid.innerHTML += `
-          <div class="card">
-            <h3>${esc(p.name)}</h3>
-            <div class="price">$${Number(p.price || 0).toLocaleString()} <span class="muted" style="font-size:.85rem;">MXN</span></div>
-            <p class="muted" style="margin-bottom:14px;">${esc(p.desc)}</p>
-            <button type="button" class="btn btn-primary btn-sm" onclick="selectPlanForQuote('${esc(p.name)}')">Cotizar este plan</button>
-          </div>`;
-        quoteSelect.innerHTML += `<option value="${esc(p.name)}">${esc(p.name)} ($${Number(p.price || 0).toLocaleString()})</option>`;
-      });
-
-      document.getElementById('addonsContainer').innerHTML = (addons || []).map(ex => `
-        <label class="addon-item">
-          <span style="display:flex;align-items:center;gap:8px;font-size:.88rem;">
-            <input type="checkbox" data-name="${esc(ex.name)}" data-price="${Number(ex.price || 0)}" onchange="recalcEstimate()" />
-            ${esc(ex.name)}
-          </span>
-          <strong style="font-size:.85rem;color:var(--accent);">+$${Number(ex.price || 0).toLocaleString()}</strong>
-        </label>
-      `).join('');
-      recalcEstimate();
-
-      document.getElementById('portfolioGrid').innerHTML = (portfolio || []).map(pf => `
+      document.getElementById('portfolioGrid').innerHTML = state.portfolio.map(pf => `
         <div class="card">
           <span class="badge">${esc(pf.sector)}</span>
           <h3 style="margin:10px 0 6px;">${esc(pf.title)}</h3>
           <p class="muted">${esc(pf.result)}</p>
-          ${pf.link ? `<a class="btn btn-sm" style="margin-top:12px;" target="_blank" href="${esc(pf.link)}">Ver proyecto</a>` : ''}
         </div>
       `).join('');
 
-      document.getElementById('faqList').innerHTML = (faqs || []).map(f => `
-        <details class="faq-item">
-          <summary>${esc(f.q)} <span class="muted">+</span></summary>
-          <p>${esc(f.a)}</p>
-        </details>
+      document.getElementById('addonsContainer').innerHTML = state.addons.map(a => `
+        <label class="addon-item">
+          <span><input type="checkbox" data-price="${Number(a.price)}" /> ${esc(a.name)}</span>
+          <strong>+$${Number(a.price).toLocaleString()}</strong>
+        </label>
+      `).join('');
+      document.querySelectorAll('#addonsContainer input').forEach(cb => cb.addEventListener('change', updateQuoteCalc));
+
+      const planSel = document.getElementById('quotePlanSelect');
+      const prevPlan = planSel.value;
+      planSel.innerHTML = state.plans.map(p => `<option value="${esc(p.name)}">${esc(p.name)} ($${Number(p.price).toLocaleString()})</option>`).join('');
+      if (prevPlan && state.plans.some(p => p.name === prevPlan)) planSel.value = prevPlan;
+      planSel.onchange = updateQuoteCalc;
+      updateQuoteCalc();
+
+      document.getElementById('faqList').innerHTML = state.faqs.map(f => `
+        <details class="faq-item"><summary>${esc(f.q)}<span>+</span></summary><p>${esc(f.a)}</p></details>
       `).join('');
 
-      renderAnnouncements();
+      const ab = state.about;
+      document.getElementById('aboutTitle').textContent = ab.title;
+      document.getElementById('aboutSubtitle').textContent = ab.subtitle;
+      document.getElementById('aboutMissionText').textContent = ab.mission;
+      document.getElementById('aboutVisionText').textContent = ab.vision;
+      document.getElementById('aboutMetricsGrid').innerHTML = (ab.metrics || []).map(m => `
+        <div class="metric-card"><div class="big">${esc(m.value)}</div><div class="muted">${esc(m.label)}</div></div>
+      `).join('');
+      document.getElementById('directorCard').innerHTML = `
+        <div class="director-avatar">${ab.directorPhoto ? `<img src="${esc(ab.directorPhoto)}" style="width:100%;height:100%;object-fit:cover;border-radius:20px;" />` : 'DO'}</div>
+        <div>
+          <span class="badge">${esc(ab.directorRole)}</span>
+          <h3 style="margin:6px 0;">${esc(ab.directorName)}</h3>
+          <p class="muted" style="margin-bottom:8px;">${esc(ab.directorBio)}</p>
+          <div class="muted">Contacto: ${esc(ab.directorContact)}</div>
+        </div>
+      `;
     }
 
-    document.getElementById('quotePlanSelect').addEventListener('change', recalcEstimate);
-    function selectPlanForQuote(name) {
-      setPage('home', '#cotizar');
-      document.getElementById('quotePlanSelect').value = name;
-      recalcEstimate();
+    function canManageLead(lead) {
+      const u = state.sessionUser;
+      if (!u) return false;
+      if (u.role === 'admin' || u.role === 'supervisor') return true;
+      return lead.assignedTo === u.username;
     }
 
-    document.getElementById('brandHomeBtn').addEventListener('click', () => setPage('home'));
-    document.getElementById('navHomeBtn').addEventListener('click', () => setPage('home'));
-    document.getElementById('openAboutBtn').addEventListener('click', () => setPage('about'));
-    document.getElementById('heroAboutBtn').addEventListener('click', () => setPage('about'));
-    document.getElementById('backFromAboutBtn').addEventListener('click', () => setPage('home'));
-    document.getElementById('aboutQuoteLink').addEventListener('click', (e) => { e.preventDefault(); setPage('home', '#cotizar'); });
-    document.querySelectorAll('.nav-anchor').forEach(a => {
-      a.addEventListener('click', (e) => { e.preventDefault(); setPage('home', a.getAttribute('href')); });
-    });
+    function renderAdmin() {
+      const u = state.sessionUser;
+      const logged = Boolean(u);
+      document.getElementById('loginBox').style.display = logged ? 'none' : 'block';
+      document.getElementById('adminWorkspace').style.display = logged ? 'block' : 'none';
+      document.getElementById('logoutBtn').style.display = logged ? 'inline-flex' : 'none';
+      document.getElementById('resetDemoBtn').style.display = (u?.role === 'admin') ? 'inline-flex' : 'none';
+      document.getElementById('sessionInfo').textContent = logged ? `Sesión: ${u.name} (${u.role})` : 'Acceso restringido';
+      if (!logged) return;
 
-    document.getElementById('quoteForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const fd = new FormData(e.target);
-      const selectedAddons = Array.from(document.querySelectorAll('#addonsContainer input[type="checkbox"]:checked')).map(cb => cb.dataset.name);
-      const vendedores = state.users.filter(u => u.role === 'vendedor' && u.active);
-      const assignedTo = vendedores.length ? vendedores[state.leads.length % vendedores.length].username : 'admin';
-      const firstStatus = (state.config.gestionOptions && state.config.gestionOptions[0]) || 'Pendiente llamada';
-      const extrasTxt = selectedAddons.length ? `[Extras: ${selectedAddons.join(', ')}] ` : '';
-      const lead = {
-        id: 'l_' + Date.now(),
-        name: String(fd.get('name') || '').trim(),
-        email: String(fd.get('email') || '').trim(),
-        phone: String(fd.get('phone') || '').trim(),
-        segment: fd.get('segment'),
-        plan: fd.get('plan'),
-        budget: Number(fd.get('budget') || 0),
-        notes: (extrasTxt + String(fd.get('notes') || '').trim()).trim(),
-        assignedTo, status: firstStatus, taskDone: false, nextFollowUp: todayISO(),
-        createdAt: new Date().toLocaleString(),
-        logs: [{ at: new Date().toLocaleString(), by: 'web', channel: 'Web', outcome: `Lead asignado a ${assignedTo}` }]
-      };
-      state.leads.unshift(lead);
-      logAudit(`Nuevo prospecto: ${lead.name} (${lead.plan})`);
-      saveState(); e.target.reset(); recalcEstimate();
-      document.getElementById('quoteFeedback').textContent = `Registrado en CRM y asignado a ${assignedTo}.`;
-      toast('Cotización registrada en CRM');
-    });
-
-    document.getElementById('waQuoteBtn').addEventListener('click', () => {
-      const fd = new FormData(document.getElementById('quoteForm'));
-      const msg = encodeURIComponent(`Hola Nodo, soy ${fd.get('name') || 'cliente'}, me interesa ${fd.get('plan')}. Presupuesto: $${fd.get('budget') || 0} MXN. Tel: ${fd.get('phone') || ''}`);
-      window.open(`https://wa.me/${state.config.whatsapp}?text=${msg}`, '_blank');
-    });
-
-    function openAdminModal() { document.getElementById('adminModal').classList.add('open'); syncAdminView(); }
-    function closeAdminModal() { document.getElementById('adminModal').classList.remove('open'); }
-    document.getElementById('openAdminBtn').addEventListener('click', openAdminModal);
-    document.getElementById('maintAdminBtn').addEventListener('click', openAdminModal);
-    document.getElementById('closeAdminBtn').addEventListener('click', closeAdminModal);
-    document.getElementById('closePopupBtn').addEventListener('click', () => document.getElementById('popupAd').classList.remove('show'));
-    document.getElementById('adminModal').addEventListener('click', (e) => { if (e.target.id === 'adminModal') closeAdminModal(); });
-
-    async function doLogin() {
-      await ensureHashedPasswords();
-      const now = Date.now();
-      const err = document.getElementById('loginError');
-      state.loginGuard = state.loginGuard || { attempts: 0, lockedUntil: 0 };
-      if (state.loginGuard.lockedUntil > now) {
-        err.textContent = `Demasiados intentos fallidos. Espera ${Math.ceil((state.loginGuard.lockedUntil - now) / 1000)}s.`;
-        return;
-      }
-      const u = document.getElementById('loginUser').value.trim().toLowerCase();
-      const p = document.getElementById('loginPass').value;
-      const hash = await hashPassword(p);
-      const fbHash = hashFallback('nodo_v4::' + p);
-
-      let user = state.users.find(x =>
-        String(x.username || '').toLowerCase() === u &&
-        x.active &&
-        (x.passwordHash === hash || x.passwordHash === fbHash)
-      );
-
-      // Respaldo de compatibilidad si un estado previo tenía hash distinto para cuentas demo iniciales
-      const demoDefaults = { admin: 'admin123', supervisor: 'super123', vendedor: 'venta123' };
-      if (!user && demoDefaults[u] && p === demoDefaults[u]) {
-        const existing = state.users.find(x => String(x.username || '').toLowerCase() === u && x.active);
-        if (existing) {
-          existing.passwordHash = hash;
-          user = existing;
-          saveState();
-        }
-      }
-
-      document.getElementById('loginPass').value = '';
-      if (!user) {
-        state.loginGuard.attempts = (state.loginGuard.attempts || 0) + 1;
-        if (state.loginGuard.attempts >= MAX_LOGIN_ATTEMPTS) {
-          state.loginGuard.lockedUntil = now + LOCK_MS;
-          state.loginGuard.attempts = 0;
-          err.textContent = 'Acceso bloqueado por 60 segundos.';
-        } else {
-          err.textContent = `Credenciales inválidas (${MAX_LOGIN_ATTEMPTS - state.loginGuard.attempts} intentos restantes).`;
-        }
-        saveState(); return;
-      }
-      state.loginGuard = { attempts: 0, lockedUntil: 0 };
-      err.textContent = '';
-      state.sessionUser = { username: user.username, name: user.name, role: user.role };
-      localStorage.setItem(SESSION_LOCK_KEY, JSON.stringify({ username: user.username, tab: TAB_TOKEN, at: now }));
-      logAudit(`Inicio de sesión (${user.role})`);
-      saveState(); syncAdminView(); toast(`Bienvenido, ${user.name}`);
-    }
-    document.getElementById('loginSubmitBtn').addEventListener('click', doLogin);
-    document.getElementById('loginPass').addEventListener('keydown', (e) => { if (e.key === 'Enter') doLogin(); });
-
-    window.addEventListener('storage', (e) => {
-      if (e.key === SESSION_LOCK_KEY && state.sessionUser && e.newValue) {
-        try {
-          const info = JSON.parse(e.newValue);
-          if (info.username === state.sessionUser.username && info.tab !== TAB_TOKEN) {
-            state.sessionUser = null; syncAdminView(); toast('Sesión cerrada por inicio en otra pestaña.');
-          }
-        } catch {}
-      }
-    });
-
-    document.getElementById('logoutBtn').addEventListener('click', () => { logAudit('Cierre de sesión'); state.sessionUser = null; saveState(); syncAdminView(); });
-    document.getElementById('resetDemoBtn').addEventListener('click', async () => {
-      if (!confirm('¿Restablecer datos demo de Nodo?')) return;
-      const cur = state.sessionUser; state = cloneDefault(); await ensureHashedPasswords(); state.sessionUser = cur;
-      saveState(); renderPublic(); syncAdminView(); toast('Datos restablecidos');
-    });
-
-    function syncAdminView() {
-      const user = state.sessionUser;
-      document.getElementById('loginBox').style.display = user ? 'none' : 'block';
-      document.getElementById('adminWorkspace').style.display = user ? 'block' : 'none';
-      document.getElementById('logoutBtn').style.display = user ? 'inline-flex' : 'none';
-      document.getElementById('resetDemoBtn').style.display = (user && user.role === 'admin') ? 'inline-flex' : 'none';
-      document.getElementById('sessionInfo').textContent = user ? `${user.name} (@${user.username}) • Rol: ${user.role}` : 'Acceso restringido';
-      if (!user) return;
-
-      const visibleLeads = user.role === 'vendedor' ? state.leads.filter(l => l.assignedTo === user.username) : state.leads;
-      const pipeline = visibleLeads.reduce((acc, l) => acc + (l.status !== 'No interesado' ? Number(l.budget || 0) : 0), 0);
-      const closed = visibleLeads.filter(l => l.status === 'Cerrado / Vendido').reduce((acc, l) => acc + Number(l.budget || 0), 0);
-      const today = todayISO();
-      const dueToday = visibleLeads.filter(l => !l.taskDone && l.nextFollowUp && l.nextFollowUp <= today).length;
-      const goal = Math.max(1, Number(state.config.dailyGoal || 1));
-      const pct = Math.min(100, Math.round((closed / goal) * 100));
+      const visibleLeads = (u.role === 'admin' || u.role === 'supervisor')
+        ? state.leads : state.leads.filter(l => l.assignedTo === u.username);
+      const closed = visibleLeads.filter(l => l.status === 'Cerrado / Vendido');
+      const sales = closed.reduce((s, l) => s + Number(l.budget || 0), 0);
+      const pendingTasks = visibleLeads.filter(l => !l.taskDone).length;
+      const pct = Math.min(100, Math.round((sales / Math.max(1, Number(state.config.dailyGoal || 1))) * 100));
 
       document.getElementById('kpiGrid').innerHTML = `
         <div class="kpi"><div class="muted">Prospectos</div><div class="num">${visibleLeads.length}</div></div>
-        <div class="kpi"><div class="muted">Seguimientos hoy/venc.</div><div class="num">${dueToday}</div></div>
-        <div class="kpi"><div class="muted">Pipeline</div><div class="num">$${pipeline.toLocaleString()}</div></div>
-        <div class="kpi"><div class="muted">Cerrado</div><div class="num">$${closed.toLocaleString()}</div></div>
-        <div class="kpi"><div class="muted">Meta (${pct}%)</div><div class="num">$${goal.toLocaleString()}</div></div>
+        <div class="kpi"><div class="muted">Cerrados</div><div class="num">${closed.length}</div></div>
+        <div class="kpi"><div class="muted">Ventas MXN</div><div class="num">$${sales.toLocaleString()}</div></div>
+        <div class="kpi"><div class="muted">Pendientes</div><div class="num">${pendingTasks}</div></div>
+        <div class="kpi"><div class="muted">Meta (${pct}%)</div><div class="num">$${Number(state.config.dailyGoal || 0).toLocaleString()}</div></div>
       `;
-      document.getElementById('goalBar').style.width = `${pct}%`;
+      document.getElementById('goalBar').style.width = pct + '%';
 
       const tabs = [
-        { id: 'crm', label: 'CRM / Gestión', roles: ['admin', 'supervisor', 'vendedor'] },
-        { id: 'plans', label: 'Planes', roles: ['admin', 'supervisor'] },
-        { id: 'portfolio', label: 'Portafolio y FAQ', roles: ['admin', 'supervisor'] },
+        { id: 'crm', label: 'CRM', roles: ['admin', 'supervisor', 'vendedor'] },
+        { id: 'cms', label: 'Portal y Nube', roles: ['admin', 'supervisor'] },
         { id: 'ads', label: 'Anuncios', roles: ['admin', 'supervisor'] },
-        { id: 'about', label: 'Sobre Nosotros', roles: ['admin'] },
         { id: 'users', label: 'Usuarios', roles: ['admin'] },
-        { id: 'config', label: 'Sitio y tema', roles: ['admin'] },
         { id: 'audit', label: 'Auditoría', roles: ['admin', 'supervisor'] }
-      ].filter(t => t.roles.includes(user.role));
-
+      ].filter(t => t.roles.includes(u.role));
       if (!tabs.some(t => t.id === state.activeTab)) state.activeTab = tabs[0].id;
-      document.getElementById('adminTabs').innerHTML = tabs.map(t =>
-        `<button type="button" class="btn btn-sm tab ${state.activeTab === t.id ? 'active' : ''}" onclick="switchTab('${t.id}')">${t.label}</button>`
-      ).join('');
+
+      document.getElementById('adminTabs').innerHTML = tabs.map(t => `
+        <button type="button" class="btn btn-sm tab ${state.activeTab === t.id ? 'active' : ''}" data-tab="${t.id}">${t.label}</button>
+      `).join('');
+      document.querySelectorAll('#adminTabs .tab').forEach(b => b.addEventListener('click', () => {
+        state.activeTab = b.dataset.tab;
+        renderAdmin();
+      }));
 
       const box = document.getElementById('tabContent');
-      if (state.activeTab === 'crm') renderCrmTab(box, user, visibleLeads);
-      else if (state.activeTab === 'plans') renderPlansTab(box);
-      else if (state.activeTab === 'portfolio') renderPortfolioFaqTab(box);
-      else if (state.activeTab === 'ads') renderAdsTab(box);
-      else if (state.activeTab === 'about') renderAboutTab(box);
-      else if (state.activeTab === 'users') renderUsersTab(box);
-      else if (state.activeTab === 'config') renderConfigTab(box);
-      else if (state.activeTab === 'audit') renderAuditTab(box);
-    }
 
-    function switchTab(id) { state.activeTab = id; syncAdminView(); }
-
-    function renderCrmTab(box, user, visibleLeads) {
-      const opts = state.config.gestionOptions || [];
-      const vendedores = state.users.filter(u => u.role === 'vendedor');
-      const today = todayISO();
-      const filtered = visibleLeads.filter(l => {
-        let matchStatus = true;
-        if (state.crmFilter === '__hoy__') matchStatus = !l.taskDone && l.nextFollowUp === today;
-        else if (state.crmFilter === '__vencidos__') matchStatus = !l.taskDone && l.nextFollowUp && l.nextFollowUp < today;
-        else if (state.crmFilter !== 'todos') matchStatus = l.status === state.crmFilter;
-        const q = (state.crmSearch || '').toLowerCase();
-        return matchStatus && (!q || `${l.name} ${l.phone} ${l.email} ${l.plan}`.toLowerCase().includes(q));
-      });
-
-      box.innerHTML = `
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center;">
-          <input placeholder="Buscar por nombre, teléfono, plan..." value="${esc(state.crmSearch)}" oninput="state.crmSearch=this.value;syncAdminView();" style="flex:1;min-width:200px;background:var(--surface-2);border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:10px;" />
-          <select onchange="state.crmFilter=this.value;syncAdminView();" style="background:var(--surface-2);border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:10px;">
-            <option value="todos" ${state.crmFilter === 'todos' ? 'selected' : ''}>Todos</option>
-            <option value="__hoy__" ${state.crmFilter === '__hoy__' ? 'selected' : ''}>Seguimiento hoy</option>
-            <option value="__vencidos__" ${state.crmFilter === '__vencidos__' ? 'selected' : ''}>Vencidos</option>
-            ${opts.map(o => `<option value="${esc(o)}" ${state.crmFilter === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}
-          </select>
-          <label class="btn btn-sm" style="cursor:pointer;">Importar CSV<input type="file" accept=".csv,text/csv" style="display:none;" onchange="importLeadsCsv(event)" /></label>
-          <button type="button" class="btn btn-sm" onclick="exportLeadsCsv()">Exportar CSV</button>
-        </div>
-        ${filtered.length ? filtered.map(l => {
-          const cleanPhone = (l.phone || '').replace(/\D/g, '');
-          const isOverdue = !l.taskDone && l.nextFollowUp && l.nextFollowUp < today;
-          const isToday = !l.taskDone && l.nextFollowUp === today;
-          const msgFollow = encodeURIComponent(`Hola ${l.name}, damos seguimiento a tu proyecto (${l.plan}) en Nodo Servicios Digitales.`);
-          return `
-          <div class="lead-card">
-            <div class="lead-top">
-              <div>
-                <strong>${esc(l.name)}</strong> <span class="badge">${esc(l.segment)}</span> <span class="badge">${esc(l.plan)}</span>
-                ${isOverdue ? '<span class="badge badge-danger">Vencido</span>' : isToday ? '<span class="badge badge-warn">Hoy</span>' : ''}
-                <div class="muted">${esc(l.phone)} &bull; ${esc(l.email)} &bull; $${Number(l.budget || 0).toLocaleString()} MXN &bull; Próx.: ${esc(l.nextFollowUp || 'Sin fecha')}</div>
+      if (state.activeTab === 'crm') {
+        const filtered = visibleLeads.filter(l => {
+          const okSt = state.crmFilter === 'todos' || l.status === state.crmFilter;
+          const q = state.crmSearch.toLowerCase();
+          const okQ = !q || `${l.name} ${l.phone} ${l.email} ${l.plan}`.toLowerCase().includes(q);
+          return okSt && okQ;
+        });
+        box.innerHTML = `
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+            <input id="crmSearchInput" placeholder="Buscar prospecto..." value="${esc(state.crmSearch)}" style="flex:1;min-width:200px;background:var(--surface-2);border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:10px;" />
+            <select id="crmFilterSel" style="background:var(--surface-2);border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:10px;">
+              <option value="todos">Todos los estados</option>
+              ${state.config.gestionOptions.map(o => `<option value="${esc(o)}" ${state.crmFilter === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}
+            </select>
+            <button type="button" class="btn btn-sm" id="exportCsvBtn">Exportar CSV</button>
+          </div>
+          ${filtered.map(l => `
+            <div class="lead-card">
+              <div class="lead-top">
+                <div><strong>${esc(l.name)}</strong> <span class="badge">${esc(l.segment)}</span> <span class="badge badge-warn">${esc(l.status)}</span></div>
+                <div><strong>$${Number(l.budget).toLocaleString()} MXN</strong> &bull; <span class="muted">Asesor: ${esc(l.assignedTo)}</span></div>
               </div>
-              <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-                <span class="badge">${esc(l.status)}</span>
-                <button type="button" class="btn btn-sm ${l.taskDone ? 'btn-ok' : 'btn-warn'}" onclick="toggleTask('${l.id}')">${l.taskDone ? 'Hecho' : 'Pendiente'}</button>
-                ${user.role !== 'vendedor' ? `<button type="button" class="btn btn-sm btn-danger" onclick="deleteLead('${l.id}')">Eliminar</button>` : ''}
+              <div class="muted" style="margin-top:4px;">Tel: ${esc(l.phone)} &bull; Correo: ${esc(l.email)} &bull; Plan: ${esc(l.plan)}</div>
+              <div style="margin-top:6px;">${esc(l.notes)}</div>
+              <div class="gestion-box">
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                  <select class="lead-status" data-id="${esc(l.id)}" style="background:var(--surface);border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:8px;">
+                    ${state.config.gestionOptions.map(o => `<option value="${esc(o)}" ${l.status === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}
+                  </select>
+                  <input class="lead-note" data-id="${esc(l.id)}" placeholder="Nota de seguimiento..." style="flex:1;min-width:180px;background:var(--surface);border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:8px;" />
+                  <button type="button" class="btn btn-sm btn-primary save-lead-btn" data-id="${esc(l.id)}">Registrar</button>
+                  <a class="btn btn-sm btn-ok" target="_blank" rel="noopener" href="https://wa.me/${esc((l.phone || '').replace(/\D/g, ''))}">WhatsApp</a>
+                </div>
+                <div class="log-list">
+                  ${(l.logs || []).slice(0, 3).map(g => `<div class="log-item">[${esc(g.at)}] <strong>${esc(g.by)}</strong>: ${esc(g.outcome)}</div>`).join('')}
+                </div>
               </div>
             </div>
-            ${l.notes ? `<p class="muted" style="margin-top:8px;">${esc(l.notes)}</p>` : ''}
-            <div class="gestion-box">
-              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px;">
-                <select id="status_${l.id}" style="background:var(--surface);border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:8px;">
-                  ${opts.map(o => `<option value="${esc(o)}" ${l.status === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}
-                </select>
-                <input type="date" id="date_${l.id}" value="${esc(l.nextFollowUp || '')}" style="background:var(--surface);border:1px solid var(--border);color:var(--text);padding:5px 8px;border-radius:8px;" />
-                ${user.role !== 'vendedor' ? `<select id="assign_${l.id}" style="background:var(--surface);border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:8px;">${vendedores.map(v => `<option value="${esc(v.username)}" ${l.assignedTo === v.username ? 'selected' : ''}>Asignar: ${esc(v.username)}</option>`).join('')}</select>` : `<span class="muted">@${esc(l.assignedTo)}</span>`}
-                <input id="note_${l.id}" placeholder="Resultado de llamada / nota..." style="flex:1;min-width:170px;background:var(--surface);border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:8px;" />
-                <button type="button" class="btn btn-sm btn-primary" onclick="saveLeadGestion('${l.id}')">Guardar</button>
-              </div>
-              <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                <a class="btn btn-sm btn-ok" target="_blank" href="https://wa.me/${esc(cleanPhone)}?text=${msgFollow}">WhatsApp</a>
-                <a class="btn btn-sm" href="sms:${esc(cleanPhone)}?body=${msgFollow}">SMS</a>
-                <a class="btn btn-sm" href="mailto:${esc(l.email)}?subject=${encodeURIComponent('Nodo — ' + l.plan)}&body=${msgFollow}">Correo</a>
-              </div>
-              <div class="log-list">${(l.logs || []).slice(0, 4).map(lg => `<div class="log-item"><strong>${esc(lg.channel)}</strong> &bull; ${esc(lg.outcome)} <span class="muted">(${esc(lg.by)} &bull; ${esc(lg.at)})</span></div>`).join('')}</div>
+          `).join('') || '<p class="muted">No hay prospectos con ese filtro.</p>'}
+        `;
+        document.getElementById('crmSearchInput').oninput = e => { state.crmSearch = e.target.value; renderAdmin(); };
+        document.getElementById('crmFilterSel').onchange = e => { state.crmFilter = e.target.value; renderAdmin(); };
+        document.getElementById('exportCsvBtn').onclick = () => {
+          const rows = [['id','nombre','telefono','correo','segmento','plan','presupuesto','estado','asesor']];
+          filtered.forEach(l => rows.push([l.id,l.name,l.phone,l.email,l.segment,l.plan,l.budget,l.status,l.assignedTo]));
+          const csv = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g,'""')}"`).join(',')).join('\n');
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+          a.download = 'nodo_crm.csv';
+          a.click();
+        };
+        box.querySelectorAll('.save-lead-btn').forEach(btn => btn.addEventListener('click', () => {
+          const lead = state.leads.find(x => x.id === btn.dataset.id);
+          if (!lead || !canManageLead(lead)) return;
+          const st = box.querySelector(`.lead-status[data-id="${lead.id}"]`).value;
+          const note = box.querySelector(`.lead-note[data-id="${lead.id}"]`).value.trim();
+          lead.status = st;
+          lead.taskDone = st === 'Cerrado / Vendido';
+          lead.logs.unshift({ at: new Date().toLocaleString(), by: u.username, channel: 'CRM', outcome: note || `Estado: ${st}` });
+          addAudit(`Actualizó prospecto ${lead.name} -> ${st}`);
+          saveState(false);
+          renderAdmin();
+          showToast('Seguimiento guardado.');
+        }));
+      }
+
+      if (state.activeTab === 'cms') {
+        box.innerHTML = `
+          <div class="card">
+            <h4 style="margin-bottom:12px;">Configuración pública (se guarda en Supabase portal_config)</h4>
+            <div class="grid-2">
+              <div class="field"><label>Marca / Título portal</label><input id="cfgBrand" value="${esc(state.config.brandName)}" /></div>
+              <div class="field"><label>Meta diaria MXN</label><input id="cfgGoal" type="number" value="${Number(state.config.dailyGoal || 0)}" /></div>
+              <div class="field"><label>Título Hero</label><input id="cfgHeroTitle" value="${esc(state.config.heroTitle)}" /></div>
+              <div class="field"><label>Correo contacto</label><input id="cfgEmail" value="${esc(state.config.contactEmail)}" /></div>
+              <div class="field" style="grid-column:1/-1;"><label>Subtítulo Hero</label><textarea id="cfgHeroSub" rows="2">${esc(state.config.heroSubtitle)}</textarea></div>
             </div>
-          </div>`;
-        }).join('') : '<p class="muted">No hay prospectos que coincidan con el filtro.</p>'}
-      `;
+            <label style="display:flex;gap:8px;align-items:center;margin:8px 0 14px;">
+              <input type="checkbox" id="cfgMaint" ${state.config.maintenance ? 'checked' : ''} /> Activar modo mantenimiento
+            </label>
+            <button type="button" class="btn btn-primary" id="saveCmsBtn">Guardar y publicar en Supabase</button>
+          </div>
+        `;
+        document.getElementById('saveCmsBtn').onclick = () => {
+          state.config.brandName = document.getElementById('cfgBrand').value.trim() || 'Nodo';
+          state.config.dailyGoal = Number(document.getElementById('cfgGoal').value || 0);
+          state.config.heroTitle = document.getElementById('cfgHeroTitle').value.trim();
+          state.config.contactEmail = document.getElementById('cfgEmail').value.trim();
+          state.config.heroSubtitle = document.getElementById('cfgHeroSub').value.trim();
+          state.config.maintenance = document.getElementById('cfgMaint').checked;
+          addAudit('Publicó configuración del portal en Supabase');
+          saveState(true);
+          renderAll();
+        };
+      }
+
+      if (state.activeTab === 'ads') {
+        const banner = state.announcements.find(a => a.placement === 'banner') || state.announcements[0];
+        box.innerHTML = `
+          <div class="card">
+            <h4 style="margin-bottom:12px;">Banner y anuncio principal</h4>
+            <div class="field"><label>Título</label><input id="adTitle" value="${esc(banner?.title || '')}" /></div>
+            <div class="field"><label>Texto</label><input id="adBody" value="${esc(banner?.body || '')}" /></div>
+            <div class="field"><label>Imagen (ej. anuncio.jpeg)</label><input id="adImg" value="${esc(banner?.image || 'anuncio.jpeg')}" /></div>
+            <label style="display:flex;gap:8px;align-items:center;margin-bottom:12px;">
+              <input type="checkbox" id="adActive" ${banner?.active ? 'checked' : ''} /> Banner activo
+            </label>
+            <button type="button" class="btn btn-primary" id="saveAdBtn">Guardar anuncio en Supabase</button>
+          </div>
+        `;
+        document.getElementById('saveAdBtn').onclick = () => {
+          if (banner) {
+            banner.title = document.getElementById('adTitle').value.trim();
+            banner.body = document.getElementById('adBody').value.trim();
+            banner.image = document.getElementById('adImg').value.trim() || 'anuncio.jpeg';
+            banner.active = document.getElementById('adActive').checked;
+          }
+          addAudit('Actualizó banner principal');
+          saveState(true);
+          renderAll();
+        };
+      }
+
+      if (state.activeTab === 'users') {
+        box.innerHTML = `
+          <div class="card table-wrap">
+            <table>
+              <thead><tr><th>Nombre</th><th>Usuario</th><th>Rol</th><th>Estado</th></tr></thead>
+              <tbody>
+                ${state.users.map(x => `<tr><td>${esc(x.name)}</td><td>${esc(x.username)}</td><td>${esc(x.role)}</td><td>${x.active ? 'Activo' : 'Inactivo'}</td></tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      if (state.activeTab === 'audit') {
+        box.innerHTML = `
+          <div class="card table-wrap">
+            <table>
+              <thead><tr><th>Fecha</th><th>Usuario</th><th>Acción</th></tr></thead>
+              <tbody>
+                ${state.audit.slice(0, 60).map(a => `<tr><td>${esc(a.at)}</td><td>${esc(a.user)}</td><td>${esc(a.action)}</td></tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
     }
 
-    function saveLeadGestion(id) {
-      const lead = state.leads.find(x => x.id === id); if (!lead) return;
-      lead.status = document.getElementById(`status_${id}`).value;
-      lead.nextFollowUp = document.getElementById(`date_${id}`).value;
-      const assignEl = document.getElementById(`assign_${id}`); if (assignEl) lead.assignedTo = assignEl.value;
-      const note = document.getElementById(`note_${id}`).value.trim() || `Estado actualizado a ${lead.status}`;
-      lead.logs = lead.logs || [];
-      lead.logs.unshift({ at: new Date().toLocaleString(), by: state.sessionUser.username, channel: 'CRM', outcome: note });
-      logAudit(`Gestión lead ${lead.name}: ${lead.status}`); saveState(); syncAdminView(); toast('Gestión guardada');
+    function renderAll() {
+      applyTheme();
+      renderAnnouncements();
+      renderPublic();
+      setPage(state.activePage);
+      renderAdmin();
     }
-    function toggleTask(id) { const l = state.leads.find(x => x.id === id); if (!l) return; l.taskDone = !l.taskDone; saveState(); syncAdminView(); }
-    function deleteLead(id) { if (!confirm('¿Eliminar prospecto?')) return; state.leads = state.leads.filter(x => x.id !== id); saveState(); syncAdminView(); }
 
-    function importLeadsCsv(e) {
-      const file = e.target.files[0]; if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        const lines = String(reader.result || '').split(/\r?\n/).map(x => x.trim()).filter(Boolean);
-        let added = 0;
-        for (let i = 1; i < lines.length; i++) {
-          const [name, email, phone, segment, plan, budget] = lines[i].split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/).map(c => c.replace(/^"|"$/g, '').trim());
-          if (!name && !phone) continue;
-          state.leads.unshift({
-            id: 'l_csv_' + Date.now() + '_' + i, name: name || 'Sin nombre', email: email || '', phone: phone || '',
-            segment: segment || 'Emprendedor', plan: plan || (state.plans[0]?.name || 'Presencia Base'), budget: Number(budget || 0),
-            notes: 'Importado desde CSV', assignedTo: state.sessionUser.username,
-            status: state.config.gestionOptions[0] || 'Pendiente llamada', taskDone: false, nextFollowUp: todayISO(),
-            createdAt: new Date().toLocaleString(), logs: [{ at: new Date().toLocaleString(), by: state.sessionUser.username, channel: 'CSV', outcome: 'Importación masiva' }]
-          });
-          added++;
+    function openAdmin() { document.getElementById('adminModal').classList.add('open'); renderAdmin(); }
+    function closeAdmin() { document.getElementById('adminModal').classList.remove('open'); }
+
+    document.getElementById('brandHomeBtn').onclick = () => { setPage('home'); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+    document.getElementById('navHomeBtn').onclick = () => { setPage('home'); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+    document.getElementById('openAboutBtn').onclick = () => { setPage('about'); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+    document.getElementById('heroAboutBtn').onclick = () => { setPage('about'); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+    document.getElementById('backFromAboutBtn').onclick = () => { setPage('home'); };
+    document.getElementById('aboutQuoteLink').onclick = () => { setPage('home'); };
+    document.querySelectorAll('.nav-anchor').forEach(a => a.addEventListener('click', () => setPage('home')));
+    document.getElementById('openAdminBtn').onclick = openAdmin;
+    document.getElementById('maintAdminBtn').onclick = openAdmin;
+    document.getElementById('closeAdminBtn').onclick = closeAdmin;
+    document.getElementById('closePopupBtn').onclick = () => {
+      sessionStorage.setItem('nodo_popup_closed', '1');
+      document.getElementById('popupAd').classList.remove('show');
+    };
+
+    document.getElementById('loginSubmitBtn').onclick = async () => {
+      const now = Date.now();
+      if (state.loginGuard.lockedUntil > now) {
+        const seg = Math.ceil((state.loginGuard.lockedUntil - now) / 1000);
+        document.getElementById('loginError').textContent = `Bloqueado temporalmente. Espera ${seg}s.`;
+        return;
+      }
+      const userInput = document.getElementById('loginUser').value.trim().toLowerCase();
+      const passHash = await hashPassword(document.getElementById('loginPass').value);
+      const found = state.users.find(u => u.username.toLowerCase() === userInput && u.active && u.passwordHash === passHash);
+      if (!found) {
+        state.loginGuard.attempts += 1;
+        if (state.loginGuard.attempts >= MAX_LOGIN_ATTEMPTS) {
+          state.loginGuard.lockedUntil = now + LOCK_MS;
+          state.loginGuard.attempts = 0;
         }
-        logAudit(`Importó ${added} prospectos desde CSV`); saveState(); syncAdminView(); toast(`Importados ${added}`);
+        saveState(false);
+        document.getElementById('loginError').textContent = 'Credenciales inválidas.';
+        return;
+      }
+      state.loginGuard = { attempts: 0, lockedUntil: 0 };
+      state.sessionUser = { id: found.id, name: found.name, username: found.username, role: found.role };
+      localStorage.setItem(SESSION_LOCK_KEY, JSON.stringify({ token: TAB_TOKEN, user: found.username, at: now }));
+      addAudit('Inició sesión en el panel');
+      saveState(false);
+      document.getElementById('loginError').textContent = '';
+      renderAll();
+    };
+
+    document.getElementById('logoutBtn').onclick = () => {
+      addAudit('Cerró sesión');
+      state.sessionUser = null;
+      localStorage.removeItem(SESSION_LOCK_KEY);
+      saveState(false);
+      renderAll();
+    };
+
+    document.getElementById('resetDemoBtn').onclick = () => {
+      if (!confirm('¿Restablecer datos locales al valor inicial?')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      state = cloneDefault();
+      ensureHashedPasswords().then(() => { saveState(false); renderAll(); showToast('Datos restablecidos.'); });
+    };
+
+    document.getElementById('quoteForm').onsubmit = e => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const lead = {
+        id: 'l_' + Date.now(),
+        name: fd.get('name').trim(),
+        email: fd.get('email').trim(),
+        phone: fd.get('phone').trim(),
+        segment: fd.get('segment'),
+        plan: fd.get('plan'),
+        budget: Number(fd.get('budget') || 0),
+        notes: fd.get('notes').trim(),
+        assignedTo: 'vendedor',
+        status: 'Pendiente llamada',
+        taskDone: false,
+        nextFollowUp: new Date().toISOString().slice(0, 10),
+        createdAt: new Date().toLocaleString(),
+        logs: [{ at: new Date().toLocaleString(), by: 'web', channel: 'Cotizador', outcome: 'Solicitud enviada desde el portal' }]
       };
-      reader.readAsText(file); e.target.value = '';
-    }
+      state.leads.unshift(lead);
+      addAudit(`Nueva cotización: ${lead.name} (${lead.plan})`);
+      saveState(false);
+      e.target.reset();
+      updateQuoteCalc();
+      document.getElementById('quoteFeedback').textContent = 'Cotización registrada en el CRM local de este navegador.';
+      showToast('Cotización registrada.');
+    };
 
-    function exportLeadsCsv() {
-      const headers = ['id','nombre','email','telefono','segmento','plan','presupuesto','asignado','estado','proximo_seguimiento','creado'];
-      const rows = state.leads.map(l => headers.map(h => `"${String({ id:l.id, nombre:l.name, email:l.email, telefono:l.phone, segmento:l.segment, plan:l.plan, presupuesto:l.budget, asignado:l.assignedTo, estado:l.status, proximo_seguimiento:l.nextFollowUp || '', creado:l.createdAt }[h] ?? '').replace(/"/g, '""')}"`).join(','));
-      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([[headers.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' })); a.download = 'nodo_leads.csv'; a.click();
-    }
+    document.getElementById('waQuoteBtn').onclick = () => {
+      const fd = new FormData(document.getElementById('quoteForm'));
+      const msg = `Hola Nodo, quiero cotizar el plan ${fd.get('plan')} ($${fd.get('budget')} MXN). Nombre: ${fd.get('name') || ''}.`;
+      window.open(`https://wa.me/${encodeURIComponent(state.config.whatsapp || '528100000000')}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    };
 
-    function renderPlansTab(box) {
-      box.innerHTML = `
-        <div class="card" style="margin-bottom:14px;">
-          <h4 style="margin-bottom:10px;">Nuevo plan</h4>
-          <div class="grid-3">
-            <div class="field"><label>Nombre</label><input id="newPlanName" /></div>
-            <div class="field"><label>Precio (MXN)</label><input id="newPlanPrice" type="number" value="5000" /></div>
-            <div class="field"><label>Descripción</label><input id="newPlanDesc" /></div>
-          </div>
-          <button type="button" class="btn btn-sm btn-primary" onclick="addPlan()">Agregar plan</button>
-        </div>
-        ${state.plans.map(p => `<div class="lead-card"><div class="grid-3"><div class="field"><label>Nombre</label><input id="pn_${p.id}" value="${esc(p.name)}" /></div><div class="field"><label>Precio MXN</label><input id="pp_${p.id}" type="number" value="${Number(p.price || 0)}" /></div><div class="field"><label>Descripción</label><input id="pd_${p.id}" value="${esc(p.desc)}" /></div></div><div style="display:flex;gap:8px;"><button type="button" class="btn btn-sm btn-ok" onclick="savePlan('${p.id}')">Guardar</button><button type="button" class="btn btn-sm btn-danger" onclick="deletePlan('${p.id}')">Eliminar</button></div></div>`).join('')}
-      `;
-    }
-    function addPlan() { const name = document.getElementById('newPlanName').value.trim(); if (!name) return; state.plans.push({ id: 'p_' + Date.now(), name, price: Number(document.getElementById('newPlanPrice').value || 0), desc: document.getElementById('newPlanDesc').value.trim() }); saveState(); renderPublic(); syncAdminView(); toast('Plan agregado'); }
-    function savePlan(id) { const p = state.plans.find(x => x.id === id); if (!p) return; p.name = document.getElementById(`pn_${id}`).value.trim(); p.price = Number(document.getElementById(`pp_${id}`).value || 0); p.desc = document.getElementById(`pd_${id}`).value.trim(); saveState(); renderPublic(); syncAdminView(); toast('Plan actualizado'); }
-    function deletePlan(id) { state.plans = state.plans.filter(x => x.id !== id); saveState(); renderPublic(); syncAdminView(); }
-
-    function renderPortfolioFaqTab(box) {
-      box.innerHTML = `
-        <div class="card" style="margin-bottom:14px;">
-          <h4 style="margin-bottom:10px;">Agregar caso de éxito</h4>
-          <div class="grid-2"><div class="field"><label>Título</label><input id="pfTitle" /></div><div class="field"><label>Sector</label><input id="pfSector" /></div><div class="field"><label>Resultado</label><input id="pfResult" /></div><div class="field"><label>Enlace</label><input id="pfLink" /></div></div>
-          <button type="button" class="btn btn-sm btn-primary" onclick="addPortfolio()">Agregar caso</button>
-        </div>
-        ${(state.portfolio || []).map(pf => `<div class="lead-card lead-top"><div><strong>${esc(pf.title)}</strong> <span class="badge">${esc(pf.sector)}</span><div class="muted">${esc(pf.result)}</div></div><button type="button" class="btn btn-sm btn-danger" onclick="deletePortfolio('${pf.id}')">Borrar</button></div>`).join('')}
-        <div class="card" style="margin:18px 0 14px;"><h4 style="margin-bottom:10px;">Agregar FAQ</h4><div class="grid-2"><div class="field"><label>Pregunta</label><input id="faqQ" /></div><div class="field"><label>Respuesta</label><input id="faqA" /></div></div><button type="button" class="btn btn-sm btn-primary" onclick="addFaq()">Agregar FAQ</button></div>
-        ${(state.faqs || []).map(f => `<div class="lead-card lead-top"><div><strong>${esc(f.q)}</strong><div class="muted">${esc(f.a)}</div></div><button type="button" class="btn btn-sm btn-danger" onclick="deleteFaq('${f.id}')">Borrar</button></div>`).join('')}
-      `;
-    }
-    function addPortfolio() { const t = document.getElementById('pfTitle').value.trim(); if (!t) return; state.portfolio.unshift({ id: 'pf_' + Date.now(), title: t, sector: document.getElementById('pfSector').value.trim() || 'PYME', result: document.getElementById('pfResult').value.trim(), link: document.getElementById('pfLink').value.trim() }); saveState(); renderPublic(); syncAdminView(); }
-    function deletePortfolio(id) { state.portfolio = state.portfolio.filter(x => x.id !== id); saveState(); renderPublic(); syncAdminView(); }
-    function addFaq() { const q = document.getElementById('faqQ').value.trim(), a = document.getElementById('faqA').value.trim(); if (!q || !a) return; state.faqs.push({ id: 'f_' + Date.now(), q, a }); saveState(); renderPublic(); syncAdminView(); }
-    function deleteFaq(id) { state.faqs = state.faqs.filter(x => x.id !== id); saveState(); renderPublic(); syncAdminView(); }
-
-    function uploadAdPhoto(e) {
-      const file = e.target.files[0]; if (!file) return;
-      const r = new FileReader();
-      r.onload = () => { document.getElementById('adImg').value = r.result; toast('Imagen cargada'); };
-      r.readAsDataURL(file);
-    }
-
-    function renderAdsTab(box) {
-      box.innerHTML = `
-        <div class="card" style="margin-bottom:14px;">
-          <h4 style="margin-bottom:10px;">Nuevo anuncio (con carrusel portada)</h4>
-          <div class="grid-2">
-            <div class="field"><label>Título</label><input id="adTitle" /></div>
-            <div class="field"><label>Ubicación</label><select id="adPlace"><option value="section">Portada / Carrusel principal</option><option value="banner">Banner superior</option><option value="popup">Popup flotante</option></select></div>
-            <div class="field"><label>Imagen URL (opcional)</label><input id="adImg" placeholder="https://..." /></div>
-            <div class="field"><label>O subir foto desde tu equipo</label><input type="file" accept="image/*" onchange="uploadAdPhoto(event)" /></div>
-            <div class="field"><label>Texto del botón (opcional)</label><input id="adCtaLabel" placeholder="Cotizar ahora" /></div>
-            <div class="field"><label>Enlace del botón (opcional)</label><input id="adCtaUrl" placeholder="#cotizar" /></div>
-            <div class="field" style="grid-column:1/-1;"><label>Texto</label><input id="adBody" /></div>
-          </div>
-          <button type="button" class="btn btn-sm btn-primary" onclick="addAd()">Publicar anuncio</button>
-        </div>
-        ${state.announcements.map(a => `<div class="lead-card lead-top"><div><strong>${esc(a.title)}</strong> <span class="badge">${esc(a.placement)}</span><div class="muted">${esc(a.body)}</div></div><div style="display:flex;gap:6px;"><button type="button" class="btn btn-sm ${a.active ? 'btn-ok' : ''}" onclick="toggleAd('${a.id}')">${a.active ? 'Activo' : 'Inactivo'}</button><button type="button" class="btn btn-sm btn-danger" onclick="deleteAd('${a.id}')">Borrar</button></div></div>`).join('')}
-      `;
-    }
-    function addAd() {
-      const title = document.getElementById('adTitle').value.trim(), body = document.getElementById('adBody').value.trim();
-      if (!title || !body) return toast('Completa título y texto');
-      state.announcements.unshift({
-        id: 'a_' + Date.now(), title, body,
-        placement: document.getElementById('adPlace').value,
-        image: document.getElementById('adImg').value.trim(),
-        ctaLabel: document.getElementById('adCtaLabel').value.trim(),
-        ctaUrl: document.getElementById('adCtaUrl').value.trim() || '#cotizar',
-        active: true
-      });
-      state.carouselIdx = 0; logAudit(`Publicó anuncio: ${title}`); saveState(); renderPublic(); syncAdminView(); toast('Anuncio publicado');
-    }
-    function toggleAd(id) { const a = state.announcements.find(x => x.id === id); if (!a) return; a.active = !a.active; saveState(); renderPublic(); syncAdminView(); }
-    function deleteAd(id) { state.announcements = state.announcements.filter(x => x.id !== id); saveState(); renderPublic(); syncAdminView(); }
-
-    function uploadDirectorPhoto(e) {
-      const file = e.target.files[0]; if (!file) return;
-      const r = new FileReader();
-      r.onload = () => { state.about.directorPhoto = r.result; document.getElementById('abtPhoto').value = r.result; saveState(); renderPublic(); toast('Foto cargada'); };
-      r.readAsDataURL(file);
-    }
-
-    function renderAboutTab(box) {
-      const a = state.about, m = a.metrics || [];
-      box.innerHTML = `
-        <div class="card">
-          <h4 style="margin-bottom:12px;">Editar Sobre Nosotros, Misión, Visión, Métricas y Director</h4>
-          <div class="grid-2">
-            <div class="field"><label>Título</label><input id="abtTitle" value="${esc(a.title)}" /></div>
-            <div class="field"><label>Subtítulo</label><input id="abtSub" value="${esc(a.subtitle)}" /></div>
-            <div class="field"><label>Misión</label><textarea id="abtMission" rows="3">${esc(a.mission)}</textarea></div>
-            <div class="field"><label>Visión</label><textarea id="abtVision" rows="3">${esc(a.vision)}</textarea></div>
-            <div class="field"><label>Cargo</label><input id="abtRole" value="${esc(a.directorRole)}" /></div>
-            <div class="field"><label>Nombre</label><input id="abtName" value="${esc(a.directorName)}" /></div>
-            <div class="field"><label>Foto URL</label><input id="abtPhoto" value="${esc(a.directorPhoto)}" /></div>
-            <div class="field"><label>Subir foto</label><input type="file" accept="image/*" onchange="uploadDirectorPhoto(event)" /></div>
-            <div class="field"><label>Contacto</label><input id="abtContact" value="${esc(a.directorContact)}" /></div>
-            <div class="field"><label>Biografía</label><textarea id="abtBio" rows="2">${esc(a.directorBio)}</textarea></div>
-          </div>
-          <div class="grid-3">${[0,1,2].map(i => `<div class="card" style="background:var(--surface-2);padding:12px;"><div class="field"><label>Valor #${i+1}</label><input id="mv_${i}" value="${esc(m[i]?.value || '')}" /></div><div class="field"><label>Etiqueta #${i+1}</label><input id="ml_${i}" value="${esc(m[i]?.label || '')}" /></div></div>`).join('')}</div>
-          <button type="button" class="btn btn-primary" style="margin-top:14px;" onclick="saveAbout()">Guardar Sobre Nosotros</button>
-        </div>
-      `;
-    }
-    function saveAbout() {
-      const metrics = [0,1,2].map(i => ({ value: document.getElementById(`mv_${i}`).value.trim(), label: document.getElementById(`ml_${i}`).value.trim() })).filter(x => x.value || x.label);
-      state.about = { title: document.getElementById('abtTitle').value.trim() || 'Sobre Nosotros', subtitle: document.getElementById('abtSub').value.trim(), mission: document.getElementById('abtMission').value.trim(), vision: document.getElementById('abtVision').value.trim(), directorRole: document.getElementById('abtRole').value.trim() || 'Director de Operaciones — Nodo Servicios Digitales', directorName: document.getElementById('abtName').value.trim(), directorPhoto: document.getElementById('abtPhoto').value.trim(), directorContact: document.getElementById('abtContact').value.trim(), directorBio: document.getElementById('abtBio').value.trim(), metrics };
-      logAudit('Actualizó Sobre Nosotros'); saveState(); renderPublic(); syncAdminView(); toast('Guardado');
-    }
-
-    function renderUsersTab(box) {
-      box.innerHTML = `
-        <div class="card" style="margin-bottom:14px;"><h4 style="margin-bottom:10px;">Crear usuario</h4><div class="grid-2"><div class="field"><label>Nombre</label><input id="uName" /></div><div class="field"><label>Usuario</label><input id="uUser" /></div><div class="field"><label>Contraseña inicial</label><input id="uPass" type="password" autocomplete="new-password" /></div><div class="field"><label>Rol</label><select id="uRole"><option value="vendedor">vendedor</option><option value="supervisor">supervisor</option><option value="admin">admin</option></select></div></div><button type="button" class="btn btn-sm btn-primary" onclick="addUser()">Crear</button></div>
-        <div class="card"><table><thead><tr><th>Nombre</th><th>Usuario</th><th>Rol</th><th>Estado</th><th>Nueva contraseña</th><th>Acciones</th></tr></thead><tbody>${state.users.map(u => `<tr><td>${esc(u.name)}</td><td>@${esc(u.username)}</td><td>${esc(u.role)}</td><td>${u.active ? 'Activo' : 'Suspendido'}</td><td><input id="pwd_${u.id}" type="password" placeholder="Nueva clave..." autocomplete="new-password" style="width:150px;background:var(--surface-2);border:1px solid var(--border);color:var(--text);padding:5px 8px;border-radius:8px;" /></td><td style="display:flex;gap:6px;flex-wrap:wrap;"><button type="button" class="btn btn-sm btn-ok" onclick="changeUserPassword('${u.id}')">Cambiar clave</button>${u.username !== 'admin' ? `<button type="button" class="btn btn-sm" onclick="toggleUser('${u.id}')">${u.active ? 'Suspender' : 'Activar'}</button>` : ''}</td></tr>`).join('')}</tbody></table></div>
-      `;
-    }
-    async function addUser() {
-      const name = document.getElementById('uName').value.trim(), username = document.getElementById('uUser').value.trim(), rawPass = document.getElementById('uPass').value, role = document.getElementById('uRole').value;
-      if (!name || !username || !rawPass) return; if (state.users.some(u => u.username === username)) return toast('Usuario ya existe');
-      state.users.push({ id: 'u_' + Date.now(), name, username, passwordHash: await hashPassword(rawPass), role, active: true });
-      logAudit(`Creó usuario @${username}`); saveState(); syncAdminView(); toast('Usuario creado');
-    }
-    async function changeUserPassword(id) {
-      const inp = document.getElementById(`pwd_${id}`); if (!inp || inp.value.length < 4) return toast('Mínimo 4 caracteres');
-      const u = state.users.find(x => x.id === id); if (!u) return; u.passwordHash = await hashPassword(inp.value); inp.value = '';
-      logAudit(`Actualizó clave de @${u.username}`); saveState(); toast('Clave actualizada');
-    }
-    function toggleUser(id) { const u = state.users.find(x => x.id === id); if (!u) return; u.active = !u.active; saveState(); syncAdminView(); }
-
-    function renderConfigTab(box) {
-      const c = state.config;
-      box.innerHTML = `<div class="card"><h4 style="margin-bottom:12px;">Configuración general</h4><div class="grid-2"><div class="field"><label>Marca</label><input id="cfgBrand" value="${esc(c.brandName)}" /></div><div class="field"><label>Correo</label><input id="cfgEmail" value="${esc(c.contactEmail)}" /></div><div class="field"><label>WhatsApp</label><input id="cfgWa" value="${esc(c.whatsapp)}" /></div><div class="field"><label>Meta MXN</label><input id="cfgGoal" type="number" value="${Number(c.dailyGoal || 0)}" /></div><div class="field"><label>Color acento</label><input id="cfgAccent" type="color" value="${esc(c.accentColor || '#38bdf8')}" /></div><div class="field"><label>Mantenimiento</label><select id="cfgMaint"><option value="0" ${!c.maintenance ? 'selected' : ''}>Desactivado</option><option value="1" ${c.maintenance ? 'selected' : ''}>Activado</option></select></div><div class="field" style="grid-column:1/-1;"><label>Título Hero</label><input id="cfgHeroTitle" value="${esc(c.heroTitle)}" /></div><div class="field" style="grid-column:1/-1;"><label>Mensaje mantenimiento</label><input id="cfgMaintMsg" value="${esc(c.maintenanceMsg)}" /></div></div><button type="button" class="btn btn-primary" onclick="saveConfig()">Guardar cambios</button></div>`;
-    }
-    function saveConfig() {
-      const c = state.config; c.brandName = document.getElementById('cfgBrand').value.trim() || 'Nodo'; c.contactEmail = document.getElementById('cfgEmail').value.trim(); c.whatsapp = document.getElementById('cfgWa').value.trim(); c.dailyGoal = Number(document.getElementById('cfgGoal').value || 0); c.accentColor = document.getElementById('cfgAccent').value; c.maintenance = document.getElementById('cfgMaint').value === '1'; c.heroTitle = document.getElementById('cfgHeroTitle').value.trim(); c.maintenanceMsg = document.getElementById('cfgMaintMsg').value.trim();
-      logAudit('Actualizó configuración'); saveState(); renderPublic(); syncAdminView(); toast('Guardado');
-    }
-    function renderAuditTab(box) {
-      box.innerHTML = `<div class="card"><table><thead><tr><th>Fecha</th><th>Usuario</th><th>Acción</th></tr></thead><tbody>${state.audit.slice(0, 80).map(a => `<tr><td>${esc(a.at)}</td><td>@${esc(a.user)}</td><td>${esc(a.action)}</td></tr>`).join('')}</tbody></table></div>`;
-    }
-
-    (async function init() { await ensureHashedPasswords(); renderPublic(); })();
+    (async function boot() {
+      await ensureHashedPasswords();
+      renderAll();
+      await syncPublicFromCloud();
+    })();
   </script>
 </body>
 </html>
